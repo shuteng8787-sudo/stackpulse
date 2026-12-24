@@ -1,0 +1,15 @@
+{
+  "schedule": {
+    "hard_stop_time": "03:15",
+    "max_total_runtime_seconds": 900
+  },
+  "limits": {
+    "max_retries": 2,
+    "step_timeouts_seconds": {
+      "stackpulse_collect": 180,
+      "stackpulse_test": 30,
+      "build_site": 30,
+      "publish_if_enabled": 90
+    }
+  }
+}
