@@ -90,7 +90,10 @@ def build_all() -> dict[str, Any]:
       <input id="qDom" type="search" placeholder="Filter domain (e.g. cursor, supabase)..." oninput="render()" style="min-width:240px"/>
       <input id="qTech" type="search" placeholder="Filter tech/payment (e.g. Cloudflare, Stripe)..." oninput="render()" style="min-width:250px"/>
       <select id="qCat" onchange="render()"><option value="">All Categories</option></select>
+      <button onclick="downloadSnapshotPNG()" style="background:#059669;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:0.84rem">Download Snapshot PNG</button>
+      <button onclick="downloadSnapshotSVG()" style="background:transparent;color:#e6edf7;border:1px solid #273552;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.84rem">Download SVG</button>
     </div>
+    <div id="snapCardBox" style="margin-bottom:14px"></div>
     <div style="overflow-x:auto">
       <table><thead><tr><th>Domain</th><th>Category</th><th>Hosting &amp; Stack</th><th>Payment Signals</th><th>Public Price Points</th></tr></thead>
       <tbody id="rows"></tbody></table>
@@ -138,6 +141,40 @@ function render(){{
     const st=s.robots_blocked?'robots_blocked':(s.reachable?'':'unreachable');
     return `<tr><td><strong>${{s.domain}}</strong> ${{st?`<span class="muted">(${{st}})</span>`:''}}</td><td><code>${{s.category||''}}</code></td><td>${{stack}}</td><td>${{pays}}</td><td>${{px}}</td></tr>`;
   }}).join('') || '<tr><td colspan="5" class="muted">No matching domains.</td></tr>';
+  renderSnapCard(list);
+}}
+function escXml(v){{ return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }}
+function renderSnapCard(list){{
+  const top = list[0];
+  const ts = escXml(LATEST.generated_at || '');
+  const title = top ? `${{escXml(top.domain)}} (${{escXml(top.category)}})` : `${{list.length}} Matched Sites`;
+  const stackTxt = top ? escXml((top.tech_stack||[]).slice(0,6).join(' · ') || 'No public signature') : `Showing ${{list.length}} domains`;
+  const payTxt = top ? escXml((top.payment_gateways||[]).join(', ') || 'None detected in static HTML') : '-';
+  const pxTxt = top ? escXml((top.price_points||[]).slice(0,6).join(', ') || 'No static price points') : '-';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" width="640" height="215" style="max-width:640px;width:100%;height:auto;border-radius:12px;border:1px solid #273552">
+    <defs><linearGradient id="spBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0b101b"/></linearGradient></defs>
+    <rect width="640" height="215" rx="12" fill="url(#spBg)"/>
+    <text x="24" y="34" fill="#34d399" font-size="13" font-weight="700" font-family="system-ui,sans-serif">STACKPULSE · PUBLIC TECH &amp; PRICING SNAPSHOT</text>
+    <text x="24" y="64" fill="#ffffff" font-size="22" font-weight="700" font-family="system-ui,sans-serif">${{title}}</text>
+    <text x="24" y="94" fill="#bae6fd" font-size="13" font-family="system-ui,sans-serif">Stack: ${{stackTxt}}</text>
+    <text x="24" y="118" fill="#a7f3d0" font-size="13" font-family="system-ui,sans-serif">Payment Footprint: ${{payTxt}}</text>
+    <text x="24" y="142" fill="#e6edf7" font-size="13" font-family="system-ui,sans-serif">Public Price Tokens: ${{pxTxt}}</text>
+    <text x="24" y="176" fill="#8fa3bf" font-size="11" font-family="system-ui,sans-serif">Snapshot: ${{ts}} · Objective public HTTP/HTML telemetry only (robots.txt respected); not commercial/investment advice.</text>
+    <text x="24" y="196" fill="#64748b" font-size="11" font-family="system-ui,sans-serif">100% browser-local render · shuteng8787-sudo.github.io/stackpulse</text>
+  </svg>`;
+  window._lastStackCardSvg = svg;
+  const box = document.getElementById('snapCardBox');
+  if (box) box.innerHTML = svg;
+}}
+function downloadSnapshotSVG(){{
+  if(!window._lastStackCardSvg) return;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([window._lastStackCardSvg],{{type:'image/svg+xml;charset=utf-8'}})); a.download='stackpulse-snapshot-card.svg'; a.click();
+}}
+function downloadSnapshotPNG(){{
+  if(!window._lastStackCardSvg) return;
+  const img=new Image(), url=URL.createObjectURL(new Blob([window._lastStackCardSvg],{{type:'image/svg+xml;charset=utf-8'}}));
+  img.onload=()=>{{ const c=document.createElement('canvas'); c.width=1280; c.height=430; const ctx=c.getContext('2d'); ctx.scale(2,2); ctx.drawImage(img,0,0); URL.revokeObjectURL(url); const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='stackpulse-snapshot-card.png'; a.click(); }};
+  img.src=url;
 }}
 document.getElementById('diffsBox').innerHTML = DIFFS.length
   ? '<ul>' + DIFFS.map(d=>`<li><code>${{d.date}}</code> <strong>${{d.domain}}</strong>: +tech [${{(d.tech_added||[]).join(',')}}] +price [${{(d.prices_added||[]).join(',')}}] -price [${{(d.prices_removed||[]).join(',')}}]</li>`).join('') + '</ul>'
