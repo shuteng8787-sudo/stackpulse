@@ -1,6 +1,6 @@
 {
   "airtable.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_prod",
     "tech_stack": [
       "Google Analytics",
@@ -11,7 +11,7 @@
     "price_points": []
   },
   "anthropic.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_lab",
     "tech_stack": [
       "Cloudflare",
@@ -23,7 +23,7 @@
     "price_points": []
   },
   "apify.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "data_infra",
     "tech_stack": [
       "Cloudflare",
@@ -38,7 +38,7 @@
     ]
   },
   "bolt.new": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_dev",
     "tech_stack": [
       "Cloudflare",
@@ -52,7 +52,7 @@
     ]
   },
   "cloudflare.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Astro",
@@ -63,7 +63,7 @@
     "price_points": []
   },
   "cursor.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_dev",
     "tech_stack": [
       "Cloudflare",
@@ -72,10 +72,19 @@
       "Vercel"
     ],
     "payment_gateways": [],
-    "price_points": []
+    "price_points": [
+      "$100",
+      "$100/mo",
+      "$200",
+      "$200/mo",
+      "$30",
+      "$30/mo",
+      "$8",
+      "$8/mo"
+    ]
   },
   "datadoghq.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Google Analytics"
@@ -84,7 +93,7 @@
     "price_points": []
   },
   "descript.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_app",
     "tech_stack": [
       "Cloudflare",
@@ -100,7 +109,7 @@
     ]
   },
   "dodopayments.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "payments",
     "tech_stack": [
       "Astro",
@@ -124,7 +133,7 @@
     ]
   },
   "elevenlabs.io": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_app",
     "tech_stack": [
       "Google Analytics",
@@ -136,7 +145,7 @@
     ]
   },
   "exa.ai": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_infra",
     "tech_stack": [
       "Next.js",
@@ -155,7 +164,7 @@
     ]
   },
   "figma.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_prod",
     "tech_stack": [
       "Netlify",
@@ -165,7 +174,7 @@
     "price_points": []
   },
   "fly.io": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Cloudflare",
@@ -194,7 +203,7 @@
     ]
   },
   "framer.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_web",
     "tech_stack": [
       "Framer"
@@ -203,7 +212,7 @@
     "price_points": []
   },
   "grammarly.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_app",
     "tech_stack": [
       "Google Analytics",
@@ -213,7 +222,7 @@
     "price_points": []
   },
   "langchain.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_infra",
     "tech_stack": [
       "Cloudflare",
@@ -229,7 +238,7 @@
     ]
   },
   "lemonsqueezy.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "payments",
     "tech_stack": [
       "Cloudflare",
@@ -248,7 +257,7 @@
     ]
   },
   "linear.app": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_prod",
     "tech_stack": [
       "Cloudflare",
@@ -266,7 +275,7 @@
     ]
   },
   "llamaindex.ai": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_infra",
     "tech_stack": [
       "Astro",
@@ -289,7 +298,7 @@
     ]
   },
   "loom.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_prod",
     "tech_stack": [
       "Google Analytics",
@@ -303,7 +312,7 @@
     ]
   },
   "lovable.dev": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_dev",
     "tech_stack": [
       "Cloudflare",
@@ -316,7 +325,7 @@
     ]
   },
   "make.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "automation",
     "tech_stack": [
       "Cloudflare",
@@ -326,7 +335,7 @@
     "price_points": []
   },
   "miro.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_prod",
     "tech_stack": [
       "Framer",
@@ -339,7 +348,7 @@
     ]
   },
   "n8n.io": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "automation",
     "tech_stack": [
       "Cloudflare",
@@ -353,7 +362,7 @@
     "price_points": []
   },
   "netlify.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Astro",
@@ -376,7 +385,7 @@
     ]
   },
   "notion.so": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_prod",
     "tech_stack": [
       "Cloudflare",
@@ -394,7 +403,7 @@
     ]
   },
   "openai.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_lab",
     "tech_stack": [
       "Cloudflare",
@@ -412,7 +421,7 @@
     ]
   },
   "paddle.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "payments",
     "tech_stack": [
       "Cloudflare",
@@ -428,7 +437,7 @@
     "price_points": []
   },
   "plausible.io": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "analytics",
     "tech_stack": [
       "Cloudflare",
@@ -442,7 +451,7 @@
     ]
   },
   "posthog.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "analytics",
     "tech_stack": [
       "PostHog",
@@ -453,7 +462,7 @@
     "price_points": []
   },
   "railway.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [],
     "payment_gateways": [],
@@ -468,7 +477,7 @@
     ]
   },
   "readme.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_docs",
     "tech_stack": [
       "Google Analytics",
@@ -481,16 +490,24 @@
     ]
   },
   "replit.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_dev",
     "tech_stack": [
-      "Cloudflare"
+      "Cloudflare",
+      "Google Analytics",
+      "Next.js",
+      "Stripe"
     ],
-    "payment_gateways": [],
-    "price_points": []
+    "payment_gateways": [
+      "Stripe"
+    ],
+    "price_points": [
+      "$18/mo",
+      "$20"
+    ]
   },
   "resend.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Next.js",
@@ -509,7 +526,7 @@
     ]
   },
   "retellai.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_app",
     "tech_stack": [
       "Cloudflare",
@@ -537,7 +554,7 @@
     ]
   },
   "sentry.io": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Google Analytics",
@@ -547,7 +564,7 @@
     "price_points": []
   },
   "shopify.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ecommerce",
     "tech_stack": [
       "Cloudflare",
@@ -558,7 +575,7 @@
     "price_points": []
   },
   "sourcegraph.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_dev",
     "tech_stack": [
       "Cloudflare",
@@ -570,7 +587,7 @@
     ]
   },
   "stripe.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "payments",
     "tech_stack": [
       "Stripe"
@@ -583,7 +600,7 @@
     ]
   },
   "supabase.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Next.js",
@@ -610,7 +627,7 @@
     ]
   },
   "tavily.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_infra",
     "tech_stack": [
       "Google Analytics",
@@ -619,10 +636,11 @@
     "payment_gateways": [],
     "price_points": [
       "$1",
-      "$11",
+      "$10",
+      "$13",
       "$14",
-      "$15",
-      "$19",
+      "$18",
+      "$20",
       "$21",
       "$22",
       "$23",
@@ -630,14 +648,13 @@
       "$25",
       "$26",
       "$27",
-      "$28",
       "$7",
       "$8",
       "$9"
     ]
   },
   "v0.dev": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_dev",
     "tech_stack": [
       "Next.js",
@@ -667,7 +684,7 @@
     ]
   },
   "vapi.ai": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "ai_app",
     "tech_stack": [
       "Next.js",
@@ -694,7 +711,7 @@
     ]
   },
   "vercel.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "dev_infra",
     "tech_stack": [
       "Next.js",
@@ -715,7 +732,7 @@
     ]
   },
   "webflow.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "saas_web",
     "tech_stack": [
       "Cloudflare",
@@ -726,7 +743,7 @@
     "price_points": []
   },
   "zapier.com": {
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
     "category": "automation",
     "tech_stack": [
       "Google Analytics",
@@ -737,6 +754,214 @@
     "price_points": [
       "$19.99/mo",
       "$69/mo"
+    ]
+  },
+  "clerk.com": {
+    "last_seen": "2026-12-25",
+    "category": "dev_infra",
+    "tech_stack": [
+      "Next.js",
+      "Vercel"
+    ],
+    "payment_gateways": [],
+    "price_points": [
+      "$0.02/mo",
+      "$0.30",
+      "$1/mo",
+      "$10/mo",
+      "$100/mo",
+      "$2",
+      "$20/mo",
+      "$250/mo",
+      "$5",
+      "$75/mo",
+      "$85/mo"
+    ]
+  },
+  "cohere.com": {
+    "last_seen": "2026-12-25",
+    "category": "ai_lab",
+    "tech_stack": [
+      "Google Analytics",
+      "Next.js",
+      "Vercel"
+    ],
+    "payment_gateways": [],
+    "price_points": []
+  },
+  "firecrawl.dev": {
+    "last_seen": "2026-12-25",
+    "category": "data_infra",
+    "tech_stack": [
+      "Google Analytics",
+      "Next.js",
+      "PostHog",
+      "Stripe",
+      "Vercel"
+    ],
+    "payment_gateways": [
+      "Stripe"
+    ],
+    "price_points": []
+  },
+  "gamma.app": {
+    "last_seen": "2026-12-25",
+    "category": "ai_app",
+    "tech_stack": [
+      "Cloudflare"
+    ],
+    "payment_gateways": [],
+    "price_points": []
+  },
+  "huggingface.co": {
+    "last_seen": "2026-12-25",
+    "category": "ai_infra",
+    "tech_stack": [],
+    "payment_gateways": [],
+    "price_points": [
+      "$0.03",
+      "$0.40",
+      "$10",
+      "$12",
+      "$14",
+      "$15",
+      "$16",
+      "$18",
+      "$2",
+      "$20/mo",
+      "$22",
+      "$23",
+      "$500/mo",
+      "$8",
+      "$9",
+      "$9/mo"
+    ]
+  },
+  "mintlify.com": {
+    "last_seen": "2026-12-25",
+    "category": "dev_docs",
+    "tech_stack": [
+      "Next.js",
+      "Vercel"
+    ],
+    "payment_gateways": [],
+    "price_points": [
+      "$150/mo",
+      "$180/mo",
+      "$450/mo",
+      "$540/mo"
+    ]
+  },
+  "mistral.ai": {
+    "last_seen": "2026-12-25",
+    "category": "ai_lab",
+    "tech_stack": [
+      "Cloudflare",
+      "Google Analytics",
+      "Netlify"
+    ],
+    "payment_gateways": [],
+    "price_points": [
+      "$14.99/mo",
+      "$74.99/mo"
+    ]
+  },
+  "neon.tech": {
+    "last_seen": "2026-12-25",
+    "category": "dev_infra",
+    "tech_stack": [
+      "Next.js",
+      "Vercel"
+    ],
+    "payment_gateways": [],
+    "price_points": [
+      "$0.10",
+      "$0.22",
+      "$0.35",
+      "$100",
+      "$16/mo",
+      "$180/mo",
+      "$2024/mo",
+      "$26/mo",
+      "$577/mo",
+      "$932/mo",
+      "$94/mo"
+    ]
+  },
+  "perplexity.ai": {
+    "last_seen": "2026-12-25",
+    "category": "ai_app",
+    "tech_stack": [
+      "Cloudflare"
+    ],
+    "payment_gateways": [],
+    "price_points": []
+  },
+  "runwayml.com": {
+    "last_seen": "2026-12-25",
+    "category": "ai_app",
+    "tech_stack": [
+      "Google Analytics",
+      "Next.js",
+      "Vercel"
+    ],
+    "payment_gateways": [],
+    "price_points": []
+  },
+  "turso.tech": {
+    "last_seen": "2026-12-25",
+    "category": "dev_infra",
+    "tech_stack": [
+      "Google Analytics",
+      "Next.js",
+      "Vercel"
+    ],
+    "payment_gateways": [],
+    "price_points": [
+      "$0.15",
+      "$0.25",
+      "$0.35",
+      "$0.45",
+      "$0.50",
+      "$0.75",
+      "$0.80",
+      "$1",
+      "$1/mo",
+      "$24.92/mo",
+      "$4.08/mo",
+      "$4.99/mo",
+      "$416.58/mo",
+      "$7",
+      "$8",
+      "$82.42/mo"
+    ]
+  },
+  "windsurf.com": {
+    "last_seen": "2026-12-25",
+    "category": "ai_dev",
+    "tech_stack": [
+      "Cloudflare",
+      "Next.js",
+      "Vercel"
+    ],
+    "payment_gateways": [],
+    "price_points": [
+      "$1",
+      "$12",
+      "$15",
+      "$17",
+      "$19",
+      "$2",
+      "$20",
+      "$20/mo",
+      "$200",
+      "$200/mo",
+      "$21",
+      "$22",
+      "$5",
+      "$7",
+      "$80/mo",
+      "$9"
     ]
   }
 }

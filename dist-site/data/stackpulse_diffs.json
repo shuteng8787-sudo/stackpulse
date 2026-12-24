@@ -1,1 +1,63 @@
-[]
+[
+  {
+    "date": "2026-12-25",
+    "domain": "cursor.com",
+    "category": "ai_dev",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$100",
+      "$100/mo",
+      "$200",
+      "$200/mo",
+      "$30",
+      "$30/mo",
+      "$8",
+      "$8/mo"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-25",
+    "domain": "replit.com",
+    "category": "ai_dev",
+    "tech_added": [
+      "Google Analytics",
+      "Next.js",
+      "Stripe"
+    ],
+    "tech_removed": [],
+    "payment_added": [
+      "Stripe"
+    ],
+    "payment_removed": [],
+    "prices_added": [
+      "$18/mo",
+      "$20"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-25",
+    "domain": "tavily.com",
+    "category": "ai_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$10",
+      "$13",
+      "$18",
+      "$20"
+    ],
+    "prices_removed": [
+      "$11",
+      "$15",
+      "$19",
+      "$28"
+    ]
+  }
+]
