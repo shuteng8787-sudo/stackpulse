@@ -1,1 +1,0 @@
-{"date": "2026-12-24", "batch_id": "20261224-173724", "run_mode": "manual", "publish_state": "build_only_publish_disabled", "started_at": "2026-12-24 17:37:24", "finished_at": "2026-12-24 17:38:27", "duration_sec": 62.99, "status": "OK", "steps_ok": 4, "steps_total": 4, "sp_scanned": 60, "sp_probed_ok": 46, "sp_payment_signals": 9, "sp_price_points": 30, "sp_diffs_today": 0}

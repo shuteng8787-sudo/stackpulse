@@ -1,3 +1,10 @@
+.env
+.env.local
+private/
+reports/
 __pycache__/
 *.pyc
-.env
+*.pyo
+*.log
+.DS_Store
+Thumbs.db
