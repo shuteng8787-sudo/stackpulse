@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-26",
+    "domain": "vercel.com",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$75"
+    ],
+    "prices_removed": []
+  },
+  {
     "date": "2026-12-25",
     "domain": "cursor.com",
     "category": "ai_dev",

@@ -1,17 +1,17 @@
 {
   "schema_version": "stackpulse-v1",
-  "generated_at": "2026-12-24T17:08:50Z",
-  "date_cst": "2026-12-25",
+  "generated_at": "2026-12-25T17:09:52Z",
+  "date_cst": "2026-12-26",
   "summary": {
-    "date_cst": "2026-12-25",
-    "generated_at": "2026-12-24T17:08:50Z",
+    "date_cst": "2026-12-26",
+    "generated_at": "2026-12-25T17:09:52Z",
     "scanned": 60,
-    "probed_ok": 58,
+    "probed_ok": 52,
     "robots_blocked": 0,
-    "with_payment_signal": 11,
-    "with_pricing_points": 39,
-    "diffs_today": 3,
-    "diffs_total": 3
+    "with_payment_signal": 10,
+    "with_pricing_points": 35,
+    "diffs_today": 1,
+    "diffs_total": 4
   },
   "disclaimer": "Objective technical telemetry from publicly accessible HTTP headers and HTML documents while respecting robots.txt. Not commercial intelligence advice, endorsement, investment advice, or legal advice.",
   "sites": [
@@ -105,38 +105,6 @@
         "$100",
         "$25/mo",
         "$30/mo"
-      ]
-    },
-    {
-      "domain": "clerk.com",
-      "category": "dev_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": true,
-        "mentions_free_tier": true,
-        "mentions_enterprise": true
-      },
-      "price_points": [
-        "$0.02/mo",
-        "$0.30",
-        "$1/mo",
-        "$10/mo",
-        "$100/mo",
-        "$2",
-        "$20/mo",
-        "$250/mo",
-        "$5",
-        "$75/mo",
-        "$85/mo"
       ]
     },
     {
@@ -359,31 +327,6 @@
         "mentions_mcp": false,
         "mentions_free_tier": false,
         "mentions_enterprise": false
-      },
-      "price_points": []
-    },
-    {
-      "domain": "firecrawl.dev",
-      "category": "data_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": false,
-      "tech_stack": [
-        "Google Analytics",
-        "Next.js",
-        "PostHog",
-        "Stripe",
-        "Vercel"
-      ],
-      "payment_gateways": [
-        "Stripe"
-      ],
-      "ai_signals": {
-        "mentions_llms_txt": false,
-        "mentions_mcp": true,
-        "mentions_free_tier": false,
-        "mentions_enterprise": true
       },
       "price_points": []
     },
@@ -702,31 +645,6 @@
       "price_points": []
     },
     {
-      "domain": "mintlify.com",
-      "category": "dev_docs",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": true,
-        "mentions_free_tier": false,
-        "mentions_enterprise": true
-      },
-      "price_points": [
-        "$150/mo",
-        "$180/mo",
-        "$450/mo",
-        "$540/mo"
-      ]
-    },
-    {
       "domain": "miro.com",
       "category": "saas_prod",
       "reachable": true,
@@ -796,38 +714,6 @@
         "mentions_enterprise": false
       },
       "price_points": []
-    },
-    {
-      "domain": "neon.tech",
-      "category": "dev_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": true,
-        "mentions_free_tier": true,
-        "mentions_enterprise": false
-      },
-      "price_points": [
-        "$0.10",
-        "$0.22",
-        "$0.35",
-        "$100",
-        "$16/mo",
-        "$180/mo",
-        "$2024/mo",
-        "$26/mo",
-        "$577/mo",
-        "$932/mo",
-        "$94/mo"
-      ]
     },
     {
       "domain": "netlify.com",
@@ -1151,27 +1037,6 @@
       ]
     },
     {
-      "domain": "runwayml.com",
-      "category": "ai_app",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Google Analytics",
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": false,
-        "mentions_mcp": false,
-        "mentions_free_tier": false,
-        "mentions_enterprise": true
-      },
-      "price_points": []
-    },
-    {
       "domain": "sentry.io",
       "category": "dev_infra",
       "reachable": true,
@@ -1332,44 +1197,6 @@
       ]
     },
     {
-      "domain": "turso.tech",
-      "category": "dev_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Google Analytics",
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": false,
-        "mentions_free_tier": true,
-        "mentions_enterprise": true
-      },
-      "price_points": [
-        "$0.15",
-        "$0.25",
-        "$0.35",
-        "$0.45",
-        "$0.50",
-        "$0.75",
-        "$0.80",
-        "$1",
-        "$1/mo",
-        "$24.92/mo",
-        "$4.08/mo",
-        "$4.99/mo",
-        "$416.58/mo",
-        "$7",
-        "$8",
-        "$82.42/mo"
-      ]
-    },
-    {
       "domain": "v0.dev",
       "category": "ai_dev",
       "reachable": true,
@@ -1474,7 +1301,8 @@
         "$25/mo",
         "$5",
         "$5/mo",
-        "$50"
+        "$50",
+        "$75"
       ]
     },
     {
@@ -1561,6 +1389,30 @@
       ]
     },
     {
+      "domain": "clerk.com",
+      "category": "dev_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": []
+    },
+    {
+      "domain": "firecrawl.dev",
+      "category": "data_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": []
+    },
+    {
       "domain": "heygen.com",
       "category": "ai_app",
       "reachable": false,
@@ -1573,7 +1425,55 @@
       "price_points": []
     },
     {
+      "domain": "mintlify.com",
+      "category": "dev_docs",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": []
+    },
+    {
+      "domain": "neon.tech",
+      "category": "dev_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": []
+    },
+    {
       "domain": "render.com",
+      "category": "dev_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": []
+    },
+    {
+      "domain": "runwayml.com",
+      "category": "ai_app",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": []
+    },
+    {
+      "domain": "turso.tech",
       "category": "dev_infra",
       "reachable": false,
       "robots_blocked": false,
