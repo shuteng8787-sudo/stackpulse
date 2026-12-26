@@ -1,16 +1,16 @@
 {
   "schema_version": "stackpulse-v1",
-  "generated_at": "2026-12-25T17:09:52Z",
-  "date_cst": "2026-12-26",
+  "generated_at": "2026-12-26T17:10:15Z",
+  "date_cst": "2026-12-27",
   "summary": {
-    "date_cst": "2026-12-26",
-    "generated_at": "2026-12-25T17:09:52Z",
+    "date_cst": "2026-12-27",
+    "generated_at": "2026-12-26T17:10:15Z",
     "scanned": 60,
     "probed_ok": 52,
     "robots_blocked": 0,
     "with_payment_signal": 10,
     "with_pricing_points": 35,
-    "diffs_today": 1,
+    "diffs_today": 0,
     "diffs_total": 4
   },
   "disclaimer": "Objective technical telemetry from publicly accessible HTTP headers and HTML documents while respecting robots.txt. Not commercial intelligence advice, endorsement, investment advice, or legal advice.",
