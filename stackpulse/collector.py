@@ -26,7 +26,7 @@ SHANGHAI_TZ = timezone(timedelta(hours=8))
 USER_AGENT = "StackPulse-Telemetry/0.1 (+https://github.com/shuteng8787-sudo/stackpulse)"
 MAX_SITES_HARD_CAP = 1000
 MAX_DIFFS_ARCHIVE = 500
-MAX_HTML_BYTES = 160_000
+MAX_HTML_BYTES = 450_000
 DISCLAIMER = (
     "Objective technical telemetry from publicly accessible HTTP headers and HTML documents while respecting robots.txt. "
     "Not commercial intelligence advice, endorsement, investment advice, or legal advice."

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import re
 from typing import Any
 
@@ -86,7 +87,7 @@ def extract_price_points(html_text: str) -> list[str]:
     """Extract normalized public price points (strictly bounded, 0 LLM tokens)."""
     # Strip script/style blocks so JS constants don't pollute prices
     cleaned = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", html_text or "", flags=re.I | re.S)
-    plain = re.sub(r"<[^>]+>", " ", cleaned)
+    plain = html.unescape(re.sub(r"<[^>]+>", " ", cleaned))
     plain = re.sub(r"\s+", " ", plain)
     found: set[str] = set()
     for m in PRICE_TOKEN_RE.finditer(plain):
@@ -110,7 +111,7 @@ def extract_price_points(html_text: str) -> list[str]:
 
 def detect_stack(headers: dict[str, str], home_html: str, pricing_html: str = "") -> dict[str, Any]:
     hdr_blob = "\n".join(f"{k}: {v}" for k, v in (headers or {}).items())
-    combined = f"{hdr_blob}\n{home_html[:160_000]}\n{pricing_html[:160_000]}"
+    combined = f"{hdr_blob}\n{home_html[:450_000]}\n{pricing_html[:450_000]}"
 
     tech_by_cat: dict[str, list[str]] = {"hosting": [], "framework": [], "payment": [], "analytics": [], "support": []}
     for name, cat, pat in TECH_SIGNATURES:
@@ -123,7 +124,9 @@ def detect_stack(headers: dict[str, str], home_html: str, pricing_html: str = ""
         "mentions_free_tier": bool(re.search(r"\bfree\s+(?:plan|tier|forever|starter)\b|\$0\s*/\s*mo", pricing_html or home_html, re.I)),
         "mentions_enterprise": bool(re.search(r"\benterprise\b", pricing_html or home_html, re.I)),
     }
-    prices = extract_price_points(pricing_html or home_html)
+    prices = extract_price_points(pricing_html) if pricing_html else []
+    if not prices and home_html:
+        prices = extract_price_points(home_html)
     all_tech = sorted({t for vals in tech_by_cat.values() for t in vals})
     return {
         "tech_stack": all_tech,
