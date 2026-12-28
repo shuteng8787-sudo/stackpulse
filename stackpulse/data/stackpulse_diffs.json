@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-29",
+    "domain": "shopify.com",
+    "category": "ecommerce",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$299/mo",
+      "$79/mo"
+    ],
+    "prices_removed": [
+      "$20",
+      "$359/mo",
+      "$89/mo"
+    ]
+  },
+  {
     "date": "2026-12-28",
     "domain": "airtable.com",
     "category": "saas_prod",
