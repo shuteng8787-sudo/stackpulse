@@ -1,7 +1,26 @@
 # StackPulse (09 · #27 · Layer-1 Sandbox)
 
+[![Live Portal](https://img.shields.io/badge/Live%20Portal-StackPulse-0ea5e9)](https://shuteng8787-sudo.github.io/stackpulse/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **Global Top AI & SaaS Tech-Stack, Payment Gateway & Pricing-Change Primitive**  
 > Zero LLM tokens · Zero cash spend · Pure Python 3.14 stdlib · Strict `robots.txt` Politeness · Minimal Structured Diff Storage (`< 200 MB` hard cap)
+
+- **Live Portal & Diff Explorer**: <https://shuteng8787-sudo.github.io/stackpulse/>
+
+## What It Answers
+
+- *Which payment gateways (`Stripe`, `Paddle`, `Lemon Squeezy`, `Adyen`, etc.) and frameworks power leading AI & SaaS products?*
+- *Which monitored domains expose `/llms.txt` or `MCP` documentation links alongside their pricing pages?*
+- *What structured tech-stack or pricing tier changes occurred across snapshots without building a heavy scraper?*
+
+## 30-Second Quickstart (Zero `npm` / `PyPI` Install Required)
+
+```bash
+git clone --depth 1 https://github.com/shuteng8787-sudo/stackpulse.git && cd stackpulse
+python stackpulse/cli.py --tech Stripe --limit 3
+python stackpulse/cli.py --diffs
+```
 
 ## What It Does
 1. **Polite Static Fingerprinting** (`stackpulse/collector.py` & `detector.py`): Respects `robots.txt`, performs lightweight HTTP GET checks across curated top AI & SaaS domains (hard capped `<= 1,000` domains; zero headless browser, zero IP-abuse risk), extracting:
