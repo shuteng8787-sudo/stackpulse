@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+import socket
+import ssl
 import sys
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
@@ -53,6 +57,63 @@ class TestStackPulse(unittest.TestCase):
         names = {t["name"] for t in tools["result"]["tools"]}
         self.assertIn("stackpulse_lookup_site", names)
         self.assertIn("stackpulse_recent_diffs", names)
+
+    def test_classify_fetch_error_categories(self) -> None:
+        self.assertEqual(collector._classify_fetch_error(TimeoutError("read timed out"))[0], "timeout")
+        self.assertEqual(collector._classify_fetch_error(urllib.error.URLError(socket.timeout("timed out")))[0], "timeout")
+        self.assertEqual(collector._classify_fetch_error(ssl.SSLCertVerificationError("cert failed"))[0], "tls_error")
+        self.assertEqual(collector._classify_fetch_error(urllib.error.URLError(ssl.SSLError("SSL handshake failed")))[0], "tls_error")
+        self.assertEqual(collector._classify_fetch_error(urllib.error.URLError(ConnectionRefusedError("refused")))[0], "conn_error")
+        http_err = urllib.error.HTTPError("https://example.com/", 503, "Service Unavailable", None, None)
+        try:
+            self.assertEqual(collector._classify_fetch_error(http_err)[0], "http_status")
+        finally:
+            http_err.close()
+
+    def test_retry_recovers_transient_error_and_unreachable_emits_reason_without_false_diff(self) -> None:
+        calls = {"n": 0}
+
+        class _FakeResp:
+            status = 200
+            headers = {"Server": "cloudflare"}
+
+            def read(self, _n: int) -> bytes:
+                return b"<html><body>Pro $29/mo</body></html>"
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        class _FlakyOpener:
+            def open(self, _req, timeout=8):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise TimeoutError("transient timeout")
+                return _FakeResp()
+
+        with mock.patch.object(collector, "_build_openers", return_value=[_FlakyOpener()]):
+            st, hdrs, body, reason, err = collector._fetch_http_detailed("https://demo.ai/", timeout=2, retries=1, retry_delay=0)
+        self.assertEqual(st, 200)
+        self.assertEqual(hdrs.get("server"), "cloudflare")
+        self.assertIn("$29/mo", body)
+        self.assertIsNone(reason)
+        self.assertIsNone(err)
+        self.assertEqual(calls["n"], 2)
+
+        def _fake_fetch(url: str, timeout: int = 8, retries: int = 1, retry_delay: float = 0.35):
+            if url.endswith("/robots.txt"):
+                return 200, {}, "User-agent: *\nAllow: /\n", None, None
+            return None, {}, "", "tls_error", "SSLError: handshake failure"
+
+        with mock.patch.object(collector, "_fetch_http_detailed", side_effect=_fake_fetch):
+            rec = collector.probe_domain({"domain": "neon.tech", "category": "data_infra"})
+        self.assertFalse(rec["reachable"])
+        self.assertEqual(rec["reason"], "tls_error")
+        self.assertIn("handshake failure", rec["fetch_error"])
+        # Unreachable records are skipped in diffing, so no false removal diff is generated
+        self.assertEqual(rec["price_points"], [])
 
 
 if __name__ == "__main__":

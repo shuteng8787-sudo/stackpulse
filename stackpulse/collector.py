@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import json
 import os
+import socket
+import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -43,31 +46,88 @@ def shanghai_date_str(now_dt: datetime | None = None) -> str:
     return ref.astimezone(SHANGHAI_TZ).strftime("%Y-%m-%d")
 
 
-def _fetch_http(url: str, timeout: int = 9) -> tuple[int | None, dict[str, str], str]:
+def _classify_fetch_error(exc: BaseException) -> tuple[str, str]:
+    """Classify fetch exceptions into timeout / tls_error / http_status / conn_error."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return "http_status", f"HTTP {exc.code}"
+    if isinstance(exc, (TimeoutError, socket.timeout)):
+        return "timeout", f"{type(exc).__name__}: {exc}"[:160]
+    if isinstance(exc, ssl.SSLError):
+        return "tls_error", f"{type(exc).__name__}: {exc}"[:160]
+    if isinstance(exc, urllib.error.URLError):
+        inner = exc.reason
+        if isinstance(inner, (TimeoutError, socket.timeout)):
+            return "timeout", f"URLError: {inner}"[:160]
+        if isinstance(inner, ssl.SSLError):
+            return "tls_error", f"URLError: {inner}"[:160]
+        msg = str(inner).lower()
+        if "timed out" in msg or "timeout" in msg:
+            return "timeout", f"URLError: {inner}"[:160]
+        if any(tok in msg for tok in ("ssl", "tls", "certificate", "handshake", "wrong version")):
+            return "tls_error", f"URLError: {inner}"[:160]
+        return "conn_error", f"URLError: {inner}"[:160]
+    msg = str(exc).lower()
+    if "timed out" in msg or "timeout" in msg:
+        return "timeout", f"{type(exc).__name__}: {exc}"[:160]
+    if any(tok in msg for tok in ("ssl", "tls", "certificate", "handshake")):
+        return "tls_error", f"{type(exc).__name__}: {exc}"[:160]
+    return "conn_error", f"{type(exc).__name__}: {exc}"[:160]
+
+
+def _build_openers() -> list[urllib.request.OpenerDirector]:
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY")
     openers: list[urllib.request.OpenerDirector] = []
     if proxy:
         openers.append(urllib.request.build_opener(urllib.request.ProxyHandler({"http": proxy, "https": proxy})))
     openers.append(urllib.request.build_opener(urllib.request.ProxyHandler({})))
+    return openers
 
-    for op in openers:
-        req = urllib.request.Request(
-            url,
-            headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain;q=0.9,*/*;q=0.1"},
-            method="GET",
-        )
-        try:
-            with op.open(req, timeout=timeout) as resp:
-                status = getattr(resp, "status", 200)
-                hdrs = {k.lower(): v for k, v in resp.headers.items()}
-                body = resp.read(MAX_HTML_BYTES).decode("utf-8", errors="replace")
-                return status, hdrs, body
-        except urllib.error.HTTPError as e:
-            hdrs = {k.lower(): v for k, v in (e.headers.items() if e.headers else [])}
-            return e.code, hdrs, ""
-        except Exception:
-            continue
-    return None, {}, ""
+
+def _fetch_http_detailed(
+    url: str,
+    timeout: int = 8,
+    retries: int = 1,
+    retry_delay: float = 0.35,
+) -> tuple[int | None, dict[str, str], str, str | None, str | None]:
+    openers = _build_openers()
+    last_status: int | None = None
+    last_hdrs: dict[str, str] = {}
+    last_reason: str | None = "conn_error"
+    last_error: str | None = "Unknown fetch failure"
+
+    for attempt in range(max(0, retries) + 1):
+        for op in openers:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain;q=0.9,*/*;q=0.1"},
+                method="GET",
+            )
+            try:
+                with op.open(req, timeout=timeout) as resp:
+                    status = getattr(resp, "status", 200)
+                    hdrs = {k.lower(): v for k, v in resp.headers.items()}
+                    body = resp.read(MAX_HTML_BYTES).decode("utf-8", errors="replace")
+                    return status, hdrs, body, None, None
+            except urllib.error.HTTPError as e:
+                hdrs = {k.lower(): v for k, v in (e.headers.items() if e.headers else [])}
+                if e.code < 500:
+                    return e.code, hdrs, "", None, None
+                last_status = e.code
+                last_hdrs = hdrs
+                last_reason = "http_status"
+                last_error = f"HTTP {e.code}"
+            except Exception as exc:
+                last_status = None
+                last_hdrs = {}
+                last_reason, last_error = _classify_fetch_error(exc)
+        if attempt < retries and retry_delay > 0:
+            time.sleep(retry_delay)
+    return last_status, last_hdrs, "", last_reason, last_error
+
+
+def _fetch_http(url: str, timeout: int = 8, retries: int = 1) -> tuple[int | None, dict[str, str], str]:
+    status, hdrs, body, _, _ = _fetch_http_detailed(url, timeout=timeout, retries=retries)
+    return status, hdrs, body
 
 
 def probe_domain(entry: dict[str, Any]) -> dict[str, Any]:
@@ -78,7 +138,7 @@ def probe_domain(entry: dict[str, Any]) -> dict[str, Any]:
         pricing_path = pricing_path.split("#", 1)[0] or "/"
 
     # Step 1: Respect robots.txt strictly before touching / or pricing page
-    r_status, _, r_body = _fetch_http(f"https://{domain}/robots.txt", timeout=7)
+    r_status, _, r_body, _, _ = _fetch_http_detailed(f"https://{domain}/robots.txt", timeout=6, retries=1)
     robots_txt = r_body if r_status == 200 else ""
     home_allowed = detector.is_robots_allowed(robots_txt, "/")
     pricing_allowed = detector.is_robots_allowed(robots_txt, pricing_path)
@@ -90,28 +150,31 @@ def probe_domain(entry: dict[str, Any]) -> dict[str, Any]:
             "reachable": False,
             "robots_blocked": True,
             "http_status": None,
+            "reason": "robots_blocked",
+            "fetch_error": "Disallowed by robots.txt",
             "tech_stack": [],
             "payment_gateways": [],
             "ai_signals": {},
             "price_points": [],
         }
 
-    h_status, h_hdrs, h_body = _fetch_http(f"https://{domain}/", timeout=9)
+    h_status, h_hdrs, h_body, h_reason, h_error = _fetch_http_detailed(f"https://{domain}/", timeout=8, retries=1)
     p_body = ""
     p_hdrs: dict[str, str] = {}
     if h_status and h_status < 500 and pricing_allowed and pricing_path != "/":
-        p_status, p_hdrs, p_txt = _fetch_http(f"https://{domain}{pricing_path}", timeout=9)
+        p_status, p_hdrs, p_txt, _, _ = _fetch_http_detailed(f"https://{domain}{pricing_path}", timeout=8, retries=1)
         if p_status == 200:
             p_body = p_txt
 
+    reachable = h_status is not None and h_status < 500
     merged_hdrs = {**h_hdrs, **p_hdrs}
     detected = detector.detect_stack(merged_hdrs, h_body, p_body) if h_status is not None else {
         "tech_stack": [], "by_category": {}, "payment_gateways": [], "ai_signals": {}, "price_points": [],
     }
-    return {
+    rec: dict[str, Any] = {
         "domain": domain,
         "category": cat,
-        "reachable": h_status is not None and h_status < 500,
+        "reachable": reachable,
         "robots_blocked": False,
         "http_status": h_status,
         "pricing_checked": bool(p_body),
@@ -120,6 +183,10 @@ def probe_domain(entry: dict[str, Any]) -> dict[str, Any]:
         "ai_signals": detected["ai_signals"],
         "price_points": detected["price_points"],
     }
+    if not reachable:
+        rec["reason"] = h_reason or ("http_status" if h_status is not None else "conn_error")
+        rec["fetch_error"] = h_error or (f"HTTP {h_status}" if h_status is not None else "Connection failed")
+    return rec
 
 
 def run_collector(max_workers: int = 8) -> dict[str, Any]:
@@ -175,12 +242,19 @@ def run_collector(max_workers: int = 8) -> dict[str, Any]:
     merged_diffs = (diffs_today + existing_diffs)[:MAX_DIFFS_ARCHIVE]
     DIFFS_FILE.write_text(json.dumps(merged_diffs, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    unreachable_reasons: dict[str, int] = {}
+    for rec in records:
+        if not rec["reachable"]:
+            r_key = str(rec.get("reason") or "conn_error")
+            unreachable_reasons[r_key] = unreachable_reasons.get(r_key, 0) + 1
+
     summary = {
         "date_cst": today_cst,
         "generated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scanned": len(records),
         "probed_ok": sum(1 for r in records if r["reachable"]),
         "robots_blocked": sum(1 for r in records if r.get("robots_blocked")),
+        "unreachable_reasons": unreachable_reasons,
         "with_payment_signal": sum(1 for r in records if r["payment_gateways"]),
         "with_pricing_points": sum(1 for r in records if r["price_points"]),
         "diffs_today": len(diffs_today),

@@ -1,5 +1,49 @@
 [
   {
+    "date": "2026-12-30",
+    "domain": "apify.com",
+    "category": "data_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$0.60",
+      "$1",
+      "$100",
+      "$150",
+      "$2.30",
+      "$500"
+    ],
+    "prices_removed": [
+      "$0.13",
+      "$0.16",
+      "$1.50",
+      "$2.70",
+      "$23/mo",
+      "$5/mo"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "domain": "firecrawl.dev",
+    "category": "data_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$6",
+      "$7",
+      "$8"
+    ],
+    "prices_removed": [
+      "$10",
+      "$11",
+      "$12"
+    ]
+  },
+  {
     "date": "2026-12-29",
     "domain": "shopify.com",
     "category": "ecommerce",
