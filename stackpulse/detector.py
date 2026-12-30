@@ -83,6 +83,43 @@ def is_robots_allowed(robots_txt: str, path: str, agent_name: str = "stackpulse"
     return best_allow
 
 
+def _parse_price_token(tok: str) -> tuple[str, float, str] | None:
+    m = re.match(r"^(?P<sym>\$|€|£)(?P<amt>\d+(?:\.\d{1,2})?)(?P<unit>/mo|/yr|/seat)?$", tok.strip())
+    if not m:
+        return None
+    return m.group("sym"), float(m.group("amt")), m.group("unit") or ""
+
+
+def _filter_main_tier_prices(tokens: set[str] | list[str]) -> list[str]:
+    """Keep explicit unit-bearing tier prices first and filter bare dynamic micro-fragments."""
+    unit_prices: set[str] = set()
+    unit_keys: set[tuple[str, float]] = set()
+    bare_candidates: list[tuple[str, float, str]] = []
+
+    for tok in tokens:
+        parsed = _parse_price_token(tok)
+        if not parsed:
+            continue
+        sym, val, unit = parsed
+        if unit:
+            unit_prices.add(tok)
+            unit_keys.add((sym, val))
+        else:
+            bare_candidates.append((sym, val, tok))
+
+    clean_bare: set[str] = set()
+    for sym, val, tok in bare_candidates:
+        # Drop unitless micro/fractional usage fragments (< $15 or fractional) and bare duplicates of unit prices
+        if val < 15 or val != int(val):
+            continue
+        if (sym, val) in unit_keys:
+            continue
+        clean_bare.add(tok)
+
+    prioritized = sorted(unit_prices) + sorted(clean_bare)
+    return sorted(prioritized[:16])
+
+
 def extract_price_points(html_text: str) -> list[str]:
     """Extract normalized public price points (strictly bounded, 0 LLM tokens)."""
     # Strip script/style blocks so JS constants don't pollute prices
@@ -104,9 +141,7 @@ def extract_price_points(html_text: str) -> list[str]:
         norm_unit = "/mo" if "mo" in unit else ("/yr" if ("yr" in unit or "year" in unit) else ("/seat" if ("seat" in unit or "user" in unit) else ""))
         amt_fmt = str(int(val)) if val == int(val) else f"{val:.2f}"
         found.add(f"{m.group('sym')}{amt_fmt}{norm_unit}")
-        if len(found) >= 16:
-            break
-    return sorted(found)
+    return _filter_main_tier_prices(found)
 
 
 def detect_stack(headers: dict[str, str], home_html: str, pricing_html: str = "") -> dict[str, Any]:
@@ -144,8 +179,8 @@ def compute_site_diff(prev: dict[str, Any] | None, curr: dict[str, Any], date_st
     curr_tech = set(curr.get("tech_stack") or [])
     prev_pay = set(prev.get("payment_gateways") or [])
     curr_pay = set(curr.get("payment_gateways") or [])
-    prev_px = set(prev.get("price_points") or [])
-    curr_px = set(curr.get("price_points") or [])
+    prev_px = set(_filter_main_tier_prices(prev.get("price_points") or []))
+    curr_px = set(_filter_main_tier_prices(curr.get("price_points") or []))
 
     tech_added = sorted(curr_tech - prev_tech)
     tech_removed = sorted(prev_tech - curr_tech)

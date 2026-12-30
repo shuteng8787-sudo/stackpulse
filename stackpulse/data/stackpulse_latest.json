@@ -1,21 +1,20 @@
 {
   "schema_version": "stackpulse-v1",
-  "generated_at": "2026-12-29T17:17:49Z",
-  "date_cst": "2026-12-30",
+  "generated_at": "2026-12-30T17:16:58Z",
+  "date_cst": "2026-12-31",
   "summary": {
-    "date_cst": "2026-12-30",
-    "generated_at": "2026-12-29T17:17:49Z",
+    "date_cst": "2026-12-31",
+    "generated_at": "2026-12-30T17:16:58Z",
     "scanned": 60,
-    "probed_ok": 58,
+    "probed_ok": 54,
     "robots_blocked": 0,
     "unreachable_reasons": {
-      "timeout": 1,
-      "conn_error": 1
+      "timeout": 6
     },
     "with_payment_signal": 11,
-    "with_pricing_points": 53,
-    "diffs_today": 2,
-    "diffs_total": 43
+    "with_pricing_points": 48,
+    "diffs_today": 13,
+    "diffs_total": 56
   },
   "disclaimer": "Objective technical telemetry from publicly accessible HTTP headers and HTML documents while respecting robots.txt. Not commercial intelligence advice, endorsement, investment advice, or legal advice.",
   "sites": [
@@ -64,11 +63,9 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
         "$100/mo",
         "$17/mo",
         "$20",
-        "$200",
         "$200/mo"
       ]
     },
@@ -93,21 +90,21 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.20",
-        "$0.60",
-        "$1",
-        "$1.90",
         "$100",
+        "$1000",
+        "$15",
         "$150",
-        "$19",
+        "$16",
+        "$17",
+        "$18",
         "$19/mo",
-        "$199",
         "$199/mo",
-        "$2.30",
-        "$3",
-        "$5",
-        "$500",
-        "$999",
+        "$20",
+        "$200",
+        "$24",
+        "$27",
+        "$29",
+        "$5/mo",
         "$999/mo"
       ]
     },
@@ -136,43 +133,6 @@
       ]
     },
     {
-      "domain": "clerk.com",
-      "category": "dev_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": true,
-        "mentions_free_tier": true,
-        "mentions_enterprise": true
-      },
-      "price_points": [
-        "$0.01",
-        "$0.02/mo",
-        "$0.30",
-        "$1/mo",
-        "$10/mo",
-        "$100/mo",
-        "$2",
-        "$20/mo",
-        "$25/mo",
-        "$250/mo",
-        "$300/mo",
-        "$48/mo",
-        "$5",
-        "$60/mo",
-        "$75/mo",
-        "$85/mo"
-      ]
-    },
-    {
       "domain": "cloudflare.com",
       "category": "dev_infra",
       "reachable": true,
@@ -192,21 +152,10 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.01",
-        "$0.02",
-        "$0.09",
-        "$0.15",
-        "$0.20",
-        "$0.30",
-        "$0.36",
-        "$1",
-        "$12.50",
-        "$2",
         "$20/mo",
         "$200/mo",
         "$25/mo",
         "$250/mo",
-        "$4.50",
         "$7/seat"
       ]
     },
@@ -230,22 +179,9 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
-        "$12",
-        "$12.50",
-        "$2.25",
-        "$3",
-        "$3.25",
-        "$3.50",
-        "$4",
-        "$4.25",
-        "$5.50",
-        "$6",
-        "$6.25",
-        "$7.25",
-        "$8",
-        "$9",
-        "$9.75"
+        "$15",
+        "$16",
+        "$250"
       ]
     },
     {
@@ -269,13 +205,9 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
         "$100/mo",
-        "$200",
         "$200/mo",
-        "$30",
         "$30/mo",
-        "$8",
         "$8/mo"
       ]
     },
@@ -297,22 +229,22 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.05",
-        "$0.07",
-        "$0.10",
-        "$0.60",
-        "$1.30",
-        "$1.70",
-        "$12",
-        "$2.55",
-        "$20",
+        "$100",
+        "$15",
+        "$18",
         "$20/mo",
+        "$22",
+        "$23",
         "$24",
+        "$27",
         "$29",
+        "$34",
         "$35",
+        "$41",
+        "$45",
         "$500",
         "$51",
-        "$8"
+        "$55/mo"
       ]
     },
     {
@@ -365,14 +297,12 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
         "$10/mo",
         "$1000",
         "$15",
         "$18",
         "$27",
         "$30",
-        "$5",
         "€15"
       ]
     },
@@ -395,22 +325,22 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
-        "$11",
+        "$16",
+        "$18",
         "$18.33/mo",
-        "$22",
+        "$19",
         "$22/mo",
         "$220",
-        "$299",
+        "$23",
+        "$24",
+        "$249.17/mo",
         "$299/mo",
         "$5/mo",
-        "$6",
         "$6/mo",
-        "$60",
         "$82.50/mo",
-        "$99",
+        "$825/mo",
         "$99/mo",
-        "$990"
+        "$990/mo"
       ]
     },
     {
@@ -433,21 +363,9 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.01",
-        "$0.02",
-        "$0.07",
-        "$0.10",
-        "$0.50",
-        "$1",
-        "$10",
         "$100",
         "$1000",
-        "$12",
         "$120",
-        "$2",
-        "$4",
-        "$5",
-        "$7",
         "$81"
       ]
     },
@@ -481,48 +399,6 @@
       ]
     },
     {
-      "domain": "firecrawl.dev",
-      "category": "data_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Google Analytics",
-        "Next.js",
-        "PostHog",
-        "Stripe",
-        "Vercel"
-      ],
-      "payment_gateways": [
-        "Stripe"
-      ],
-      "ai_signals": {
-        "mentions_llms_txt": false,
-        "mentions_mcp": true,
-        "mentions_free_tier": true,
-        "mentions_enterprise": true
-      },
-      "price_points": [
-        "$16/mo",
-        "$1798",
-        "$19/mo",
-        "$198",
-        "$333/mo",
-        "$38",
-        "$399/mo",
-        "$5",
-        "$599/mo",
-        "$6",
-        "$7",
-        "$749/mo",
-        "$798",
-        "$8",
-        "$83/mo",
-        "$99/mo"
-      ]
-    },
-    {
       "domain": "fly.io",
       "category": "dev_infra",
       "reachable": true,
@@ -543,22 +419,22 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.02",
-        "$0.08",
         "$0.10/mo",
-        "$0.15",
         "$1/mo",
         "$13.39/mo",
-        "$2.19",
+        "$168/yr",
+        "$1680/yr",
+        "$16800/yr",
+        "$1922/mo",
+        "$199/mo",
         "$2.19/mo",
         "$2/mo",
-        "$3.60/mo",
-        "$3.69/mo",
-        "$33/mo",
-        "$6",
-        "$6.70/mo",
-        "$66/mo",
-        "$9"
+        "$20/mo",
+        "$200/mo",
+        "$2000/mo",
+        "$2500/mo",
+        "$29/mo",
+        "$3.50/mo"
       ]
     },
     {
@@ -620,7 +496,6 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$12",
         "$210",
         "$30"
       ]
@@ -645,21 +520,21 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.03",
-        "$0.40",
-        "$10",
-        "$12",
-        "$14",
+        "$1080",
+        "$1296",
+        "$1404",
         "$15",
         "$16",
+        "$173",
         "$18",
-        "$2",
+        "$1800",
+        "$193",
+        "$1980",
         "$20/mo",
+        "$2160",
         "$22",
         "$23",
         "$500/mo",
-        "$8",
-        "$9",
         "$9/mo"
       ]
     },
@@ -684,7 +559,6 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
         "$39/seat",
         "$49/mo"
       ]
@@ -741,7 +615,6 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
         "$10/seat",
         "$16/seat"
       ]
@@ -766,17 +639,8 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
-        "$1.25",
-        "$10",
-        "$12.50",
         "$25",
-        "$3",
-        "$3.75",
-        "$31.25",
-        "$500",
-        "$500/mo",
-        "$612.50"
+        "$500/mo"
       ]
     },
     {
@@ -846,34 +710,6 @@
       },
       "price_points": [
         "$250"
-      ]
-    },
-    {
-      "domain": "mintlify.com",
-      "category": "dev_docs",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": true,
-        "mentions_free_tier": true,
-        "mentions_enterprise": true
-      },
-      "price_points": [
-        "$0.01",
-        "$1",
-        "$150/mo",
-        "$180/mo",
-        "$2",
-        "$450/mo",
-        "$540/mo"
       ]
     },
     {
@@ -947,49 +783,7 @@
         "mentions_free_tier": false,
         "mentions_enterprise": true
       },
-      "price_points": [
-        "€2",
-        "€5",
-        "€6"
-      ]
-    },
-    {
-      "domain": "neon.tech",
-      "category": "dev_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Netlify",
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": true,
-        "mentions_free_tier": true,
-        "mentions_enterprise": false
-      },
-      "price_points": [
-        "$0.10",
-        "$0.22",
-        "$0.35",
-        "$100",
-        "$15.19",
-        "$16/mo",
-        "$1682",
-        "$180/mo",
-        "$2024/mo",
-        "$21.89",
-        "$26/mo",
-        "$493",
-        "$577/mo",
-        "$79.82",
-        "$932/mo",
-        "$94/mo"
-      ]
+      "price_points": []
     },
     {
       "domain": "netlify.com",
@@ -1011,19 +805,44 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
-        "$10",
         "$126/mo",
         "$15",
-        "$20",
         "$20/mo",
         "$33/mo",
         "$40",
-        "$5",
         "$63/mo",
-        "$9",
         "$9/mo",
         "$95/mo"
+      ]
+    },
+    {
+      "domain": "notion.so",
+      "category": "saas_prod",
+      "reachable": true,
+      "robots_blocked": false,
+      "http_status": 200,
+      "pricing_checked": true,
+      "tech_stack": [
+        "Cloudflare",
+        "Google Analytics",
+        "Next.js",
+        "Stripe",
+        "Vercel"
+      ],
+      "payment_gateways": [
+        "Stripe"
+      ],
+      "ai_signals": {
+        "mentions_llms_txt": false,
+        "mentions_mcp": false,
+        "mentions_free_tier": true,
+        "mentions_enterprise": true
+      },
+      "price_points": [
+        "$10/mo",
+        "$10/seat",
+        "$20/seat",
+        "$8/mo"
       ]
     },
     {
@@ -1047,13 +866,10 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
         "$100/mo",
         "$125/mo",
-        "$20",
         "$20/mo",
         "$25/mo",
-        "$500",
         "$500/mo"
       ]
     },
@@ -1165,21 +981,13 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.01",
-        "$0.05",
-        "$1",
         "$1000",
         "$1600",
-        "$20",
         "$20/mo",
         "$2000",
-        "$300",
         "$300/mo",
-        "$4.50",
         "$40",
-        "$5",
-        "$5/mo",
-        "$8"
+        "$5/mo"
       ]
     },
     {
@@ -1203,12 +1011,9 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1",
-        "$10",
         "$100/mo",
         "$20",
         "$250/mo",
-        "$3",
         "$59"
       ]
     },
@@ -1233,22 +1038,22 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.25",
-        "$10",
-        "$100",
+        "$1/mo",
+        "$10/mo",
+        "$100/mo",
         "$1000/mo",
+        "$11000/mo",
         "$135/mo",
-        "$15",
+        "$1500/mo",
+        "$160/mo",
+        "$1700/mo",
         "$175/mo",
+        "$19/mo",
+        "$20/mo",
         "$200/mo",
         "$225/mo",
         "$25/mo",
-        "$300/mo",
-        "$350/mo",
-        "$450/mo",
-        "$499/mo",
-        "$7/mo",
-        "$85/mo"
+        "$2500/mo"
       ]
     },
     {
@@ -1274,7 +1079,6 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$10",
         "$100",
         "$18/mo",
         "$20",
@@ -1308,8 +1112,6 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.90",
-        "$1",
         "$1/mo",
         "$150/mo",
         "$20/mo",
@@ -1337,22 +1139,19 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.01",
-        "$0.02",
-        "$0.03",
-        "$0.05",
-        "$0.06",
-        "$0.07",
-        "$0.08",
-        "$0.10",
-        "$0.12",
-        "$0.13",
-        "$0.16",
-        "$0.32",
-        "$0.38",
-        "$0.44",
+        "$10/mo",
         "$100",
-        "$57.75"
+        "$15",
+        "$2/mo",
+        "$20/mo",
+        "$210",
+        "$25/mo",
+        "$268",
+        "$298",
+        "$45",
+        "$5/mo",
+        "$8/mo",
+        "$870"
       ]
     },
     {
@@ -1361,7 +1160,7 @@
       "reachable": true,
       "robots_blocked": false,
       "http_status": 200,
-      "pricing_checked": true,
+      "pricing_checked": false,
       "tech_stack": [
         "Google Analytics",
         "Next.js",
@@ -1371,7 +1170,7 @@
       "ai_signals": {
         "mentions_llms_txt": true,
         "mentions_mcp": true,
-        "mentions_free_tier": true,
+        "mentions_free_tier": false,
         "mentions_enterprise": true
       },
       "price_points": []
@@ -1396,19 +1195,11 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.03",
-        "$0.25",
-        "$0.31",
-        "$0.50",
-        "$0.78",
         "$0.78/mo",
-        "$1",
         "$1/mo",
-        "$26",
         "$26/mo",
         "$29/mo",
         "$312/yr",
-        "$5",
         "$89/mo"
       ]
     },
@@ -1434,13 +1225,13 @@
       "price_points": [
         "$1/mo",
         "$105/mo",
+        "$20",
         "$2300/mo",
         "$29/mo",
-        "$299/mo",
+        "$359/mo",
         "$39/mo",
-        "$399",
         "$399/mo",
-        "$79/mo"
+        "$89/mo"
       ]
     },
     {
@@ -1485,17 +1276,9 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.02",
-        "$0.03",
-        "$0.04",
-        "$0.14",
-        "$0.40",
         "$117",
         "$15",
         "$195",
-        "$2",
-        "$2.35",
-        "$5",
         "$500",
         "$508",
         "$539",
@@ -1522,21 +1305,17 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.02",
-        "$0.03",
-        "$0.09",
-        "$0.12",
-        "$10",
         "$10/mo",
+        "$100/mo",
         "$110",
         "$15",
         "$1870",
         "$210",
-        "$25",
         "$25/mo",
         "$410",
         "$599/mo",
         "$60",
+        "$75/mo",
         "$960"
       ]
     },
@@ -1563,42 +1342,6 @@
       ]
     },
     {
-      "domain": "turso.tech",
-      "category": "dev_infra",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": true,
-      "tech_stack": [
-        "Google Analytics",
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": false,
-        "mentions_free_tier": true,
-        "mentions_enterprise": true
-      },
-      "price_points": [
-        "$0.15",
-        "$0.25",
-        "$0.35",
-        "$0.45",
-        "$0.50",
-        "$0.75",
-        "$0.80",
-        "$1",
-        "$1/mo",
-        "$24.92/mo",
-        "$4.08/mo",
-        "$4.99/mo",
-        "$416.58/mo",
-        "$82.42/mo"
-      ]
-    },
-    {
       "domain": "v0.dev",
       "category": "ai_dev",
       "reachable": true,
@@ -1620,21 +1363,10 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.01",
-        "$0.10",
-        "$0.12",
-        "$0.20",
-        "$0.40",
-        "$0.50",
-        "$10",
         "$100/seat",
-        "$2",
-        "$2.50",
         "$20",
         "$30",
-        "$4",
-        "$5",
-        "$8",
+        "$40",
         "$90/seat"
       ]
     },
@@ -1657,21 +1389,15 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.01",
-        "$0.02",
-        "$0.04",
-        "$10",
+        "$129/mo",
         "$15",
         "$20",
         "$2000/mo",
         "$24",
         "$29/mo",
         "$45",
-        "$5",
         "$50",
-        "$8",
         "$82",
-        "$999",
         "$999/mo"
       ]
     },
@@ -1694,21 +1420,13 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$0.40",
-        "$0.50",
-        "$1",
-        "$10",
         "$100",
-        "$2",
-        "$20",
         "$20/mo",
         "$200",
-        "$25",
         "$25/mo",
-        "$4",
-        "$5",
+        "$250",
         "$5/mo",
-        "$50",
+        "$50/mo",
         "$75"
       ]
     },
@@ -1733,7 +1451,6 @@
       },
       "price_points": [
         "$15/mo",
-        "$2",
         "$25/mo",
         "$2500/mo"
       ]
@@ -1759,7 +1476,6 @@
       },
       "price_points": [
         "$20/mo",
-        "$200",
         "$200/mo",
         "$80/mo"
       ]
@@ -1789,6 +1505,34 @@
       ]
     },
     {
+      "domain": "clerk.com",
+      "category": "dev_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": [],
+      "reason": "timeout",
+      "fetch_error": "URLError: timed out"
+    },
+    {
+      "domain": "firecrawl.dev",
+      "category": "data_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": [],
+      "reason": "timeout",
+      "fetch_error": "URLError: timed out"
+    },
+    {
       "domain": "heygen.com",
       "category": "ai_app",
       "reachable": false,
@@ -1803,8 +1547,8 @@
       "fetch_error": "URLError: timed out"
     },
     {
-      "domain": "notion.so",
-      "category": "saas_prod",
+      "domain": "mintlify.com",
+      "category": "dev_docs",
       "reachable": false,
       "robots_blocked": false,
       "http_status": null,
@@ -1813,8 +1557,36 @@
       "payment_gateways": [],
       "ai_signals": {},
       "price_points": [],
-      "reason": "conn_error",
-      "fetch_error": "URLError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+      "reason": "timeout",
+      "fetch_error": "URLError: timed out"
+    },
+    {
+      "domain": "neon.tech",
+      "category": "dev_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": [],
+      "reason": "timeout",
+      "fetch_error": "URLError: timed out"
+    },
+    {
+      "domain": "turso.tech",
+      "category": "dev_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": [],
+      "reason": "timeout",
+      "fetch_error": "URLError: timed out"
     }
   ]
 }

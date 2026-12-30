@@ -1,5 +1,268 @@
 [
   {
+    "date": "2026-12-31",
+    "domain": "apify.com",
+    "category": "data_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$1000",
+      "$15",
+      "$16",
+      "$17",
+      "$18",
+      "$20",
+      "$200",
+      "$24",
+      "$27",
+      "$29",
+      "$5/mo"
+    ],
+    "prices_removed": [
+      "$500"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "cohere.com",
+    "category": "ai_lab",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$15",
+      "$16",
+      "$250"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "datadoghq.com",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$100",
+      "$15",
+      "$18",
+      "$22",
+      "$23",
+      "$27",
+      "$34",
+      "$41",
+      "$45",
+      "$55/mo"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "elevenlabs.io",
+    "category": "ai_app",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$16",
+      "$18",
+      "$19",
+      "$23",
+      "$24",
+      "$249.17/mo",
+      "$825/mo",
+      "$990/mo"
+    ],
+    "prices_removed": [
+      "$60",
+      "$990"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "fly.io",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$168/yr",
+      "$1680/yr",
+      "$16800/yr",
+      "$1922/mo",
+      "$199/mo",
+      "$20/mo",
+      "$200/mo",
+      "$2000/mo",
+      "$2500/mo",
+      "$29/mo",
+      "$3.50/mo"
+    ],
+    "prices_removed": [
+      "$3.60/mo",
+      "$3.69/mo",
+      "$33/mo",
+      "$6.70/mo",
+      "$66/mo"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "huggingface.co",
+    "category": "ai_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$1080",
+      "$1296",
+      "$1404",
+      "$173",
+      "$1800",
+      "$193",
+      "$1980",
+      "$2160"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "render.com",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$1/mo",
+      "$10/mo",
+      "$100/mo",
+      "$11000/mo",
+      "$1500/mo",
+      "$160/mo",
+      "$1700/mo",
+      "$19/mo",
+      "$20/mo",
+      "$2500/mo"
+    ],
+    "prices_removed": [
+      "$100",
+      "$15",
+      "$300/mo",
+      "$350/mo",
+      "$450/mo",
+      "$499/mo",
+      "$7/mo",
+      "$85/mo"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "retellai.com",
+    "category": "ai_app",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$10/mo",
+      "$15",
+      "$2/mo",
+      "$20/mo",
+      "$210",
+      "$25/mo",
+      "$268",
+      "$298",
+      "$45",
+      "$5/mo",
+      "$8/mo",
+      "$870"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "shopify.com",
+    "category": "ecommerce",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$20",
+      "$359/mo",
+      "$89/mo"
+    ],
+    "prices_removed": [
+      "$299/mo",
+      "$79/mo"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "supabase.com",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$100/mo",
+      "$75/mo"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "v0.dev",
+    "category": "ai_dev",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$40"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "vapi.ai",
+    "category": "ai_app",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$129/mo"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "vercel.com",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$250",
+      "$50/mo"
+    ],
+    "prices_removed": [
+      "$50"
+    ]
+  },
+  {
     "date": "2026-12-30",
     "domain": "apify.com",
     "category": "data_infra",

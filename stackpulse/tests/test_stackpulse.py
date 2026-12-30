@@ -115,6 +115,17 @@ class TestStackPulse(unittest.TestCase):
         # Unreachable records are skipped in diffing, so no false removal diff is generated
         self.assertEqual(rec["price_points"], [])
 
+    def test_extract_price_points_filters_dynamic_micro_fragments(self) -> None:
+        html_doc = (
+            "<div>Compute from $0.13 and $0.60 or $1.50 per run; slider $6 $7 $8 vs $10 $12</div>"
+            "<div>Starter $19/mo (only $19 billed monthly) · Scale $199/mo · Pro $20</div>"
+        )
+        prices = detector.extract_price_points(html_doc)
+        self.assertEqual(prices, ["$19/mo", "$199/mo", "$20"])
+        prev = {"tech_stack": [], "payment_gateways": [], "price_points": ["$0.13", "$6", "$7", "$8", "$19", "$19/mo", "$199/mo"]}
+        curr = {"domain": "apify.com", "category": "data_infra", "tech_stack": [], "payment_gateways": [], "price_points": ["$19/mo", "$199/mo"]}
+        self.assertIsNone(detector.compute_site_diff(prev, curr, "2026-12-31"))
+
 
 if __name__ == "__main__":
     unittest.main()
