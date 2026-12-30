@@ -1,20 +1,20 @@
 {
   "schema_version": "stackpulse-v1",
-  "generated_at": "2026-12-30T17:16:58Z",
+  "generated_at": "2026-12-30T17:20:32Z",
   "date_cst": "2026-12-31",
   "summary": {
     "date_cst": "2026-12-31",
-    "generated_at": "2026-12-30T17:16:58Z",
+    "generated_at": "2026-12-30T17:20:32Z",
     "scanned": 60,
-    "probed_ok": 54,
+    "probed_ok": 53,
     "robots_blocked": 0,
     "unreachable_reasons": {
-      "timeout": 6
+      "timeout": 7
     },
     "with_payment_signal": 11,
     "with_pricing_points": 48,
-    "diffs_today": 13,
-    "diffs_total": 56
+    "diffs_today": 3,
+    "diffs_total": 59
   },
   "disclaimer": "Objective technical telemetry from publicly accessible HTTP headers and HTML documents while respecting robots.txt. Not commercial intelligence advice, endorsement, investment advice, or legal advice.",
   "sites": [
@@ -65,7 +65,6 @@
       "price_points": [
         "$100/mo",
         "$17/mo",
-        "$20",
         "$200/mo"
       ]
     },
@@ -90,20 +89,10 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
-        "$1000",
-        "$15",
-        "$150",
-        "$16",
-        "$17",
-        "$18",
+        "$1/mo",
         "$19/mo",
         "$199/mo",
-        "$20",
-        "$200",
-        "$24",
-        "$27",
-        "$29",
+        "$23/mo",
         "$5/mo",
         "$999/mo"
       ]
@@ -127,7 +116,6 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
         "$25/mo",
         "$30/mo"
       ]
@@ -229,21 +217,7 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
-        "$15",
-        "$18",
         "$20/mo",
-        "$22",
-        "$23",
-        "$24",
-        "$27",
-        "$29",
-        "$34",
-        "$35",
-        "$41",
-        "$45",
-        "$500",
-        "$51",
         "$55/mo"
       ]
     },
@@ -325,14 +299,8 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$16",
-        "$18",
         "$18.33/mo",
-        "$19",
         "$22/mo",
-        "$220",
-        "$23",
-        "$24",
         "$249.17/mo",
         "$299/mo",
         "$5/mo",
@@ -520,20 +488,7 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1080",
-        "$1296",
-        "$1404",
-        "$15",
-        "$16",
-        "$173",
-        "$18",
-        "$1800",
-        "$193",
-        "$1980",
         "$20/mo",
-        "$2160",
-        "$22",
-        "$23",
         "$500/mo",
         "$9/mo"
       ]
@@ -806,10 +761,8 @@
       },
       "price_points": [
         "$126/mo",
-        "$15",
         "$20/mo",
         "$33/mo",
-        "$40",
         "$63/mo",
         "$9/mo",
         "$95/mo"
@@ -981,12 +934,8 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1000",
-        "$1600",
         "$20/mo",
-        "$2000",
         "$300/mo",
-        "$40",
         "$5/mo"
       ]
     },
@@ -1012,9 +961,7 @@
       },
       "price_points": [
         "$100/mo",
-        "$20",
-        "$250/mo",
-        "$59"
+        "$250/mo"
       ]
     },
     {
@@ -1038,7 +985,6 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$1/mo",
         "$10/mo",
         "$100/mo",
         "$1000/mo",
@@ -1053,7 +999,8 @@
         "$200/mo",
         "$225/mo",
         "$25/mo",
-        "$2500/mo"
+        "$2500/mo",
+        "$30/mo"
       ]
     },
     {
@@ -1079,9 +1026,7 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
         "$18/mo",
-        "$20",
         "$2000/mo",
         "$215/mo",
         "$425/mo",
@@ -1140,40 +1085,12 @@
       },
       "price_points": [
         "$10/mo",
-        "$100",
-        "$15",
         "$2/mo",
         "$20/mo",
-        "$210",
         "$25/mo",
-        "$268",
-        "$298",
-        "$45",
         "$5/mo",
-        "$8/mo",
-        "$870"
+        "$8/mo"
       ]
-    },
-    {
-      "domain": "runwayml.com",
-      "category": "ai_app",
-      "reachable": true,
-      "robots_blocked": false,
-      "http_status": 200,
-      "pricing_checked": false,
-      "tech_stack": [
-        "Google Analytics",
-        "Next.js",
-        "Vercel"
-      ],
-      "payment_gateways": [],
-      "ai_signals": {
-        "mentions_llms_txt": true,
-        "mentions_mcp": true,
-        "mentions_free_tier": false,
-        "mentions_enterprise": true
-      },
-      "price_points": []
     },
     {
       "domain": "sentry.io",
@@ -1225,13 +1142,12 @@
       "price_points": [
         "$1/mo",
         "$105/mo",
-        "$20",
         "$2300/mo",
         "$29/mo",
-        "$359/mo",
+        "$299/mo",
         "$39/mo",
         "$399/mo",
-        "$89/mo"
+        "$79/mo"
       ]
     },
     {
@@ -1307,16 +1223,9 @@
       "price_points": [
         "$10/mo",
         "$100/mo",
-        "$110",
-        "$15",
-        "$1870",
-        "$210",
         "$25/mo",
-        "$410",
         "$599/mo",
-        "$60",
-        "$75/mo",
-        "$960"
+        "$75/mo"
       ]
     },
     {
@@ -1364,9 +1273,6 @@
       },
       "price_points": [
         "$100/seat",
-        "$20",
-        "$30",
-        "$40",
         "$90/seat"
       ]
     },
@@ -1390,14 +1296,8 @@
       },
       "price_points": [
         "$129/mo",
-        "$15",
-        "$20",
         "$2000/mo",
-        "$24",
         "$29/mo",
-        "$45",
-        "$50",
-        "$82",
         "$999/mo"
       ]
     },
@@ -1420,14 +1320,10 @@
         "mentions_enterprise": true
       },
       "price_points": [
-        "$100",
         "$20/mo",
-        "$200",
         "$25/mo",
-        "$250",
         "$5/mo",
-        "$50/mo",
-        "$75"
+        "$50/mo"
       ]
     },
     {
@@ -1563,6 +1459,20 @@
     {
       "domain": "neon.tech",
       "category": "dev_infra",
+      "reachable": false,
+      "robots_blocked": false,
+      "http_status": null,
+      "pricing_checked": false,
+      "tech_stack": [],
+      "payment_gateways": [],
+      "ai_signals": {},
+      "price_points": [],
+      "reason": "timeout",
+      "fetch_error": "URLError: timed out"
+    },
+    {
+      "domain": "runwayml.com",
+      "category": "ai_app",
       "reachable": false,
       "robots_blocked": false,
       "http_status": null,

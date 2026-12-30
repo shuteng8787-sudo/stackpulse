@@ -8,6 +8,52 @@
     "payment_added": [],
     "payment_removed": [],
     "prices_added": [
+      "$1/mo",
+      "$23/mo"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "render.com",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$30/mo"
+    ],
+    "prices_removed": [
+      "$1/mo"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "shopify.com",
+    "category": "ecommerce",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$299/mo",
+      "$79/mo"
+    ],
+    "prices_removed": [
+      "$359/mo",
+      "$89/mo"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "domain": "apify.com",
+    "category": "data_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
       "$1000",
       "$15",
       "$16",

@@ -121,8 +121,10 @@ class TestStackPulse(unittest.TestCase):
             "<div>Starter $19/mo (only $19 billed monthly) · Scale $199/mo · Pro $20</div>"
         )
         prices = detector.extract_price_points(html_doc)
-        self.assertEqual(prices, ["$19/mo", "$199/mo", "$20"])
-        prev = {"tech_stack": [], "payment_gateways": [], "price_points": ["$0.13", "$6", "$7", "$8", "$19", "$19/mo", "$199/mo"]}
+        self.assertEqual(prices, ["$19/mo", "$199/mo"])
+        bare_only = "<div>Starter $20 · Scale $100 · Snippet $6 $7 $0.60</div>"
+        self.assertEqual(detector.extract_price_points(bare_only), ["$100", "$20"])
+        prev = {"tech_stack": [], "payment_gateways": [], "price_points": ["$0.13", "$6", "$7", "$8", "$19", "$19/mo", "$199/mo", "$20"]}
         curr = {"domain": "apify.com", "category": "data_infra", "tech_stack": [], "payment_gateways": [], "price_points": ["$19/mo", "$199/mo"]}
         self.assertIsNone(detector.compute_site_diff(prev, curr, "2026-12-31"))
 

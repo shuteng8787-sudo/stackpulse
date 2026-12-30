@@ -107,6 +107,11 @@ def _filter_main_tier_prices(tokens: set[str] | list[str]) -> list[str]:
         else:
             bare_candidates.append((sym, val, tok))
 
+    # When a site already exposes >= 2 explicit unit-bearing tiers (/mo, /yr, /seat),
+    # ignore bare unitless numbers so non-tier calculator/example snippets never cause diff noise.
+    if len(unit_prices) >= 2:
+        return sorted(sorted(unit_prices)[:16])
+
     clean_bare: set[str] = set()
     for sym, val, tok in bare_candidates:
         # Drop unitless micro/fractional usage fragments (< $15 or fractional) and bare duplicates of unit prices
