@@ -1,20 +1,20 @@
 {
   "schema_version": "stackpulse-v1",
-  "generated_at": "2026-12-30T17:20:32Z",
-  "date_cst": "2026-12-31",
+  "generated_at": "2026-12-31T17:14:06Z",
+  "date_cst": "2027-01-01",
   "summary": {
-    "date_cst": "2026-12-31",
-    "generated_at": "2026-12-30T17:20:32Z",
+    "date_cst": "2027-01-01",
+    "generated_at": "2026-12-31T17:14:06Z",
     "scanned": 60,
-    "probed_ok": 53,
+    "probed_ok": 59,
     "robots_blocked": 0,
     "unreachable_reasons": {
-      "timeout": 7
+      "timeout": 1
     },
-    "with_payment_signal": 11,
-    "with_pricing_points": 48,
-    "diffs_today": 3,
-    "diffs_total": 59
+    "with_payment_signal": 12,
+    "with_pricing_points": 52,
+    "diffs_today": 2,
+    "diffs_total": 48
   },
   "disclaimer": "Objective technical telemetry from publicly accessible HTTP headers and HTML documents while respecting robots.txt. Not commercial intelligence advice, endorsement, investment advice, or legal advice.",
   "sites": [
@@ -121,6 +121,43 @@
       ]
     },
     {
+      "domain": "clerk.com",
+      "category": "dev_infra",
+      "reachable": true,
+      "robots_blocked": false,
+      "http_status": 200,
+      "pricing_checked": true,
+      "tech_stack": [
+        "Next.js",
+        "Vercel"
+      ],
+      "payment_gateways": [],
+      "ai_signals": {
+        "mentions_llms_txt": true,
+        "mentions_mcp": true,
+        "mentions_free_tier": true,
+        "mentions_enterprise": true
+      },
+      "price_points": [
+        "$0.02/mo",
+        "$0.60/mo",
+        "$0.75/mo",
+        "$0.90/mo",
+        "$1/mo",
+        "$10/mo",
+        "$100/mo",
+        "$20/mo",
+        "$240/mo",
+        "$25/mo",
+        "$250/mo",
+        "$300/mo",
+        "$35/mo",
+        "$48/mo",
+        "$60/mo",
+        "$75/mo"
+      ]
+    },
+    {
       "domain": "cloudflare.com",
       "category": "dev_infra",
       "reachable": true,
@@ -178,7 +215,7 @@
       "reachable": true,
       "robots_blocked": false,
       "http_status": 200,
-      "pricing_checked": true,
+      "pricing_checked": false,
       "tech_stack": [
         "Cloudflare",
         "Google Analytics",
@@ -189,15 +226,10 @@
       "ai_signals": {
         "mentions_llms_txt": false,
         "mentions_mcp": false,
-        "mentions_free_tier": true,
+        "mentions_free_tier": false,
         "mentions_enterprise": true
       },
-      "price_points": [
-        "$100/mo",
-        "$200/mo",
-        "$30/mo",
-        "$8/mo"
-      ]
+      "price_points": []
     },
     {
       "domain": "datadoghq.com",
@@ -364,6 +396,40 @@
         "$5/mo",
         "$55/mo",
         "$90/mo"
+      ]
+    },
+    {
+      "domain": "firecrawl.dev",
+      "category": "data_infra",
+      "reachable": true,
+      "robots_blocked": false,
+      "http_status": 200,
+      "pricing_checked": true,
+      "tech_stack": [
+        "Google Analytics",
+        "Next.js",
+        "PostHog",
+        "Stripe",
+        "Vercel"
+      ],
+      "payment_gateways": [
+        "Stripe"
+      ],
+      "ai_signals": {
+        "mentions_llms_txt": false,
+        "mentions_mcp": true,
+        "mentions_free_tier": true,
+        "mentions_enterprise": true
+      },
+      "price_points": [
+        "$16/mo",
+        "$19/mo",
+        "$333/mo",
+        "$399/mo",
+        "$599/mo",
+        "$749/mo",
+        "$83/mo",
+        "$99/mo"
       ]
     },
     {
@@ -668,6 +734,31 @@
       ]
     },
     {
+      "domain": "mintlify.com",
+      "category": "dev_docs",
+      "reachable": true,
+      "robots_blocked": false,
+      "http_status": 200,
+      "pricing_checked": true,
+      "tech_stack": [
+        "Next.js",
+        "Vercel"
+      ],
+      "payment_gateways": [],
+      "ai_signals": {
+        "mentions_llms_txt": true,
+        "mentions_mcp": true,
+        "mentions_free_tier": true,
+        "mentions_enterprise": true
+      },
+      "price_points": [
+        "$150/mo",
+        "$180/mo",
+        "$450/mo",
+        "$540/mo"
+      ]
+    },
+    {
       "domain": "miro.com",
       "category": "saas_prod",
       "reachable": true,
@@ -739,6 +830,35 @@
         "mentions_enterprise": true
       },
       "price_points": []
+    },
+    {
+      "domain": "neon.tech",
+      "category": "dev_infra",
+      "reachable": true,
+      "robots_blocked": false,
+      "http_status": 200,
+      "pricing_checked": true,
+      "tech_stack": [
+        "Netlify",
+        "Next.js",
+        "Vercel"
+      ],
+      "payment_gateways": [],
+      "ai_signals": {
+        "mentions_llms_txt": true,
+        "mentions_mcp": true,
+        "mentions_free_tier": true,
+        "mentions_enterprise": false
+      },
+      "price_points": [
+        "$16/mo",
+        "$180/mo",
+        "$2024/mo",
+        "$26/mo",
+        "$577/mo",
+        "$932/mo",
+        "$94/mo"
+      ]
     },
     {
       "domain": "netlify.com",
@@ -1093,6 +1213,27 @@
       ]
     },
     {
+      "domain": "runwayml.com",
+      "category": "ai_app",
+      "reachable": true,
+      "robots_blocked": false,
+      "http_status": 200,
+      "pricing_checked": true,
+      "tech_stack": [
+        "Google Analytics",
+        "Next.js",
+        "Vercel"
+      ],
+      "payment_gateways": [],
+      "ai_signals": {
+        "mentions_llms_txt": true,
+        "mentions_mcp": true,
+        "mentions_free_tier": true,
+        "mentions_enterprise": true
+      },
+      "price_points": []
+    },
+    {
       "domain": "sentry.io",
       "category": "dev_infra",
       "reachable": true,
@@ -1251,6 +1392,34 @@
       ]
     },
     {
+      "domain": "turso.tech",
+      "category": "dev_infra",
+      "reachable": true,
+      "robots_blocked": false,
+      "http_status": 200,
+      "pricing_checked": true,
+      "tech_stack": [
+        "Google Analytics",
+        "Next.js",
+        "Vercel"
+      ],
+      "payment_gateways": [],
+      "ai_signals": {
+        "mentions_llms_txt": true,
+        "mentions_mcp": false,
+        "mentions_free_tier": true,
+        "mentions_enterprise": true
+      },
+      "price_points": [
+        "$1/mo",
+        "$24.92/mo",
+        "$4.08/mo",
+        "$4.99/mo",
+        "$416.58/mo",
+        "$82.42/mo"
+      ]
+    },
+    {
       "domain": "v0.dev",
       "category": "ai_dev",
       "reachable": true,
@@ -1401,92 +1570,8 @@
       ]
     },
     {
-      "domain": "clerk.com",
-      "category": "dev_infra",
-      "reachable": false,
-      "robots_blocked": false,
-      "http_status": null,
-      "pricing_checked": false,
-      "tech_stack": [],
-      "payment_gateways": [],
-      "ai_signals": {},
-      "price_points": [],
-      "reason": "timeout",
-      "fetch_error": "URLError: timed out"
-    },
-    {
-      "domain": "firecrawl.dev",
-      "category": "data_infra",
-      "reachable": false,
-      "robots_blocked": false,
-      "http_status": null,
-      "pricing_checked": false,
-      "tech_stack": [],
-      "payment_gateways": [],
-      "ai_signals": {},
-      "price_points": [],
-      "reason": "timeout",
-      "fetch_error": "URLError: timed out"
-    },
-    {
       "domain": "heygen.com",
       "category": "ai_app",
-      "reachable": false,
-      "robots_blocked": false,
-      "http_status": null,
-      "pricing_checked": false,
-      "tech_stack": [],
-      "payment_gateways": [],
-      "ai_signals": {},
-      "price_points": [],
-      "reason": "timeout",
-      "fetch_error": "URLError: timed out"
-    },
-    {
-      "domain": "mintlify.com",
-      "category": "dev_docs",
-      "reachable": false,
-      "robots_blocked": false,
-      "http_status": null,
-      "pricing_checked": false,
-      "tech_stack": [],
-      "payment_gateways": [],
-      "ai_signals": {},
-      "price_points": [],
-      "reason": "timeout",
-      "fetch_error": "URLError: timed out"
-    },
-    {
-      "domain": "neon.tech",
-      "category": "dev_infra",
-      "reachable": false,
-      "robots_blocked": false,
-      "http_status": null,
-      "pricing_checked": false,
-      "tech_stack": [],
-      "payment_gateways": [],
-      "ai_signals": {},
-      "price_points": [],
-      "reason": "timeout",
-      "fetch_error": "URLError: timed out"
-    },
-    {
-      "domain": "runwayml.com",
-      "category": "ai_app",
-      "reachable": false,
-      "robots_blocked": false,
-      "http_status": null,
-      "pricing_checked": false,
-      "tech_stack": [],
-      "payment_gateways": [],
-      "ai_signals": {},
-      "price_points": [],
-      "reason": "timeout",
-      "fetch_error": "URLError: timed out"
-    },
-    {
-      "domain": "turso.tech",
-      "category": "dev_infra",
       "reachable": false,
       "robots_blocked": false,
       "http_status": null,

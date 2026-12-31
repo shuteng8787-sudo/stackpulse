@@ -236,7 +236,10 @@ def run_collector(max_workers: int = 8) -> dict[str, Any]:
         try:
             loaded_d = json.loads(DIFFS_FILE.read_text(encoding="utf-8", errors="replace"))
             if isinstance(loaded_d, list):
-                existing_diffs = loaded_d
+                existing_diffs = [
+                    row for row in loaded_d
+                    if isinstance(row, dict) and row.get("date") != today_cst
+                ]
         except Exception:
             existing_diffs = []
     merged_diffs = (diffs_today + existing_diffs)[:MAX_DIFFS_ARCHIVE]

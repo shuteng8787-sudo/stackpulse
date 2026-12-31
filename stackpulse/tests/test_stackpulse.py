@@ -128,6 +128,40 @@ class TestStackPulse(unittest.TestCase):
         curr = {"domain": "apify.com", "category": "data_infra", "tech_stack": [], "payment_gateways": [], "price_points": ["$19/mo", "$199/mo"]}
         self.assertIsNone(detector.compute_site_diff(prev, curr, "2026-12-31"))
 
+    def test_same_day_rerun_replaces_prior_diffs_for_date(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            seeds_f = tmp_dir / "seeds.json"
+            seeds_f.write_text(json.dumps({"domains": [{"domain": "demo.ai", "category": "ai_app"}]}), encoding="utf-8")
+            data_dir = tmp_dir / "data"
+            data_dir.mkdir(parents=True, exist_ok=True)
+            snaps_f = data_dir / "stackpulse_snapshots.json"
+            diffs_f = data_dir / "stackpulse_diffs.json"
+            latest_f = data_dir / "stackpulse_latest.json"
+            today = collector.shanghai_date_str()
+            snaps_f.write_text(json.dumps({"demo.ai": {"last_seen": "2026-12-30", "tech_stack": ["Cloudflare"], "payment_gateways": [], "price_points": ["$19/mo"]}}), encoding="utf-8")
+            diffs_f.write_text(json.dumps([
+                {"date": today, "domain": "stale-noise.ai", "prices_added": ["$1"]},
+                {"date": "2026-12-30", "domain": "older.ai", "prices_added": ["$29/mo"]},
+            ]), encoding="utf-8")
+            fake_rec = {
+                "domain": "demo.ai", "category": "ai_app", "reachable": True, "robots_blocked": False,
+                "http_status": 200, "pricing_checked": True, "tech_stack": ["Cloudflare"],
+                "payment_gateways": [], "ai_signals": {}, "price_points": ["$29/mo"],
+            }
+            with mock.patch.object(collector, "DATA_DIR", data_dir), \
+                 mock.patch.object(collector, "SEEDS_FILE", seeds_f), \
+                 mock.patch.object(collector, "LATEST_FILE", latest_f), \
+                 mock.patch.object(collector, "SNAPSHOTS_FILE", snaps_f), \
+                 mock.patch.object(collector, "DIFFS_FILE", diffs_f), \
+                 mock.patch.object(collector, "probe_domain", return_value=fake_rec):
+                summary = collector.run_collector(max_workers=1)
+            saved = json.loads(diffs_f.read_text(encoding="utf-8"))
+            self.assertEqual(summary["diffs_today"], 1)
+            self.assertEqual(len(saved), 2)
+            self.assertEqual([r["domain"] for r in saved], ["demo.ai", "older.ai"])
+
 
 if __name__ == "__main__":
     unittest.main()
