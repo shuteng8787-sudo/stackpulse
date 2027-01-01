@@ -221,12 +221,17 @@ def run_collector(max_workers: int = 8) -> dict[str, Any]:
         diff = detector.compute_site_diff(prev, rec, today_cst)
         if diff:
             diffs_today.append(diff)
+        preserved_prices = (
+            prev.get("price_points", [])
+            if (rec.get("pricing_checked") is False and isinstance(prev, dict) and prev.get("price_points"))
+            else rec["price_points"]
+        )
         prev_snaps[rec["domain"]] = {
             "last_seen": today_cst,
             "category": rec["category"],
             "tech_stack": rec["tech_stack"],
             "payment_gateways": rec["payment_gateways"],
-            "price_points": rec["price_points"],
+            "price_points": preserved_prices,
         }
 
     SNAPSHOTS_FILE.write_text(json.dumps(prev_snaps, ensure_ascii=False, indent=2), encoding="utf-8")

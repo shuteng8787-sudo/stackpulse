@@ -1,5 +1,20 @@
 [
   {
+    "date": "2027-01-02",
+    "domain": "render.com",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$1/mo"
+    ],
+    "prices_removed": [
+      "$30/mo"
+    ]
+  },
+  {
     "date": "2027-01-01",
     "domain": "clerk.com",
     "category": "dev_infra",
@@ -16,22 +31,6 @@
     ],
     "prices_removed": [
       "$85/mo"
-    ]
-  },
-  {
-    "date": "2027-01-01",
-    "domain": "cursor.com",
-    "category": "ai_dev",
-    "tech_added": [],
-    "tech_removed": [],
-    "payment_added": [],
-    "payment_removed": [],
-    "prices_added": [],
-    "prices_removed": [
-      "$100/mo",
-      "$200/mo",
-      "$30/mo",
-      "$8/mo"
     ]
   },
   {

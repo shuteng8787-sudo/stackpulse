@@ -162,6 +162,41 @@ class TestStackPulse(unittest.TestCase):
             self.assertEqual(len(saved), 2)
             self.assertEqual([r["domain"] for r in saved], ["demo.ai", "older.ai"])
 
+    def test_pricing_unchecked_never_emits_removal_or_wipes_snapshot(self) -> None:
+        import tempfile
+        prev = {"tech_stack": ["Cloudflare"], "payment_gateways": [], "price_points": ["$8/mo", "$30/mo", "$100/mo"]}
+        curr = {
+            "domain": "cursor.com", "category": "ai_dev", "pricing_checked": False,
+            "tech_stack": ["Cloudflare"], "payment_gateways": [], "price_points": [],
+        }
+        self.assertIsNone(detector.compute_site_diff(prev, curr, "2027-01-01"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            seeds_f = tmp_dir / "seeds.json"
+            seeds_f.write_text(json.dumps({"domains": [{"domain": "cursor.com", "category": "ai_dev"}]}), encoding="utf-8")
+            data_dir = tmp_dir / "data"
+            data_dir.mkdir(parents=True, exist_ok=True)
+            snaps_f = data_dir / "stackpulse_snapshots.json"
+            diffs_f = data_dir / "stackpulse_diffs.json"
+            latest_f = data_dir / "stackpulse_latest.json"
+            snaps_f.write_text(json.dumps({"cursor.com": {"last_seen": "2026-12-31", **prev}}), encoding="utf-8")
+            fake_rec = {
+                "domain": "cursor.com", "category": "ai_dev", "reachable": True, "robots_blocked": False,
+                "http_status": 200, "pricing_checked": False, "tech_stack": ["Cloudflare"],
+                "payment_gateways": [], "ai_signals": {}, "price_points": [],
+            }
+            with mock.patch.object(collector, "DATA_DIR", data_dir), \
+                 mock.patch.object(collector, "SEEDS_FILE", seeds_f), \
+                 mock.patch.object(collector, "LATEST_FILE", latest_f), \
+                 mock.patch.object(collector, "SNAPSHOTS_FILE", snaps_f), \
+                 mock.patch.object(collector, "DIFFS_FILE", diffs_f), \
+                 mock.patch.object(collector, "probe_domain", return_value=fake_rec):
+                summary = collector.run_collector(max_workers=1)
+            saved_snaps = json.loads(snaps_f.read_text(encoding="utf-8"))
+            self.assertEqual(summary["diffs_today"], 0)
+            self.assertEqual(saved_snaps["cursor.com"]["price_points"], ["$8/mo", "$30/mo", "$100/mo"])
+
 
 if __name__ == "__main__":
     unittest.main()

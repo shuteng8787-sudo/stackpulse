@@ -191,8 +191,12 @@ def compute_site_diff(prev: dict[str, Any] | None, curr: dict[str, Any], date_st
     tech_removed = sorted(prev_tech - curr_tech)
     pay_added = sorted(curr_pay - prev_pay)
     pay_removed = sorted(prev_pay - curr_pay)
-    px_added = sorted(curr_px - prev_px)
-    px_removed = sorted(prev_px - curr_px)
+    if curr.get("pricing_checked") is False:
+        px_added = []
+        px_removed = []
+    else:
+        px_added = sorted(curr_px - prev_px)
+        px_removed = sorted(prev_px - curr_px)
 
     if not any((tech_added, tech_removed, pay_added, pay_removed, px_added, px_removed)):
         return None
