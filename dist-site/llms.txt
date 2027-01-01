@@ -2,5 +2,6 @@
 > Polite robots.txt-compliant AI & SaaS tech-stack, payment gateway, and public pricing diff primitive.
 
 - Explorer SPA: https://shuteng8787-sudo.github.io/stackpulse/
+- Static API v1 Snapshot: https://shuteng8787-sudo.github.io/stackpulse/api/v1/latest.json
 - Latest Telemetry JSON: https://shuteng8787-sudo.github.io/stackpulse/data/stackpulse_latest.json
 - Historical Diffs JSON: https://shuteng8787-sudo.github.io/stackpulse/data/stackpulse_diffs.json

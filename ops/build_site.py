@@ -39,7 +39,35 @@ def build_all() -> dict[str, Any]:
 
     s = latest.get("summary") if isinstance(latest, dict) else {}
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    built_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    json_ld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "StackPulse",
+                "url": f"{BASE_URL}/",
+                "description": "Polite robots.txt-compliant AI & SaaS tech-stack, payment gateway, and public pricing diff telemetry.",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "Dataset",
+                "name": "StackPulse AI & SaaS Tech Stack, Payment Gateway & Pricing Diff Index",
+                "description": "Daily robots.txt-compliant tech stack, payment gateway (Stripe/Paddle/Dodo/Shopify), and public pricing diff telemetry. Objective technical telemetry only; not commercial, investment, or legal advice.",
+                "url": f"{BASE_URL}/",
+                "license": "https://opensource.org/licenses/MIT",
+                "dateModified": built_iso,
+                "creator": {"@type": "Organization", "name": "StackPulse"},
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/api/v1/latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/data/stackpulse_latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/data/stackpulse_diffs.json"},
+                ],
+            },
+        ],
+        ensure_ascii=False,
+    )
 
     index_html = f"""<!doctype html>
 <html lang="en">
@@ -52,6 +80,7 @@ def build_all() -> dict[str, Any]:
 <meta property="og:description" content="Time-compounding open telemetry ledger of AI &amp; SaaS hosting, payment gateways, and public pricing changes." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{BASE_URL}/" />
+<script type="application/ld+json">{json_ld}</script>
 <style>
   :root{{--bg:#0b101b;--card:#141c2f;--border:#273552;--text:#e6edf7;--muted:#8fa3bf;--accent:#34d399;--blue:#38bdf8;}}
   *{{box-sizing:border-box}} body{{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}}
@@ -185,11 +214,33 @@ render();
 </html>
 """
     (DIST_DIR / "index.html").write_text(index_html, encoding="utf-8")
+    api_dir = DIST_DIR / "api" / "v1"
+    api_dir.mkdir(parents=True, exist_ok=True)
+    (api_dir / "latest.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "project": "StackPulse",
+                "generated_at": built_iso,
+                "license": "MIT",
+                "disclaimer": "Objective technical telemetry from public HTTP headers and HTML documents while respecting robots.txt. Not commercial intelligence, investment, or legal advice.",
+                "summary": s,
+                "endpoints": {
+                    "latest": f"{BASE_URL}/data/stackpulse_latest.json",
+                    "diffs": f"{BASE_URL}/data/stackpulse_diffs.json",
+                },
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     (DIST_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
     (DIST_DIR / "llms.txt").write_text(
         f"# StackPulse (09 · #27 · Layer-1 Sandbox)\n"
         f"> Polite robots.txt-compliant AI & SaaS tech-stack, payment gateway, and public pricing diff primitive.\n\n"
         f"- Explorer SPA: {BASE_URL}/\n"
+        f"- Static API v1 Snapshot: {BASE_URL}/api/v1/latest.json\n"
         f"- Latest Telemetry JSON: {BASE_URL}/data/stackpulse_latest.json\n"
         f"- Historical Diffs JSON: {BASE_URL}/data/stackpulse_diffs.json\n",
         encoding="utf-8",
