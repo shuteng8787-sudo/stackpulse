@@ -92,7 +92,8 @@ def _parse_price_token(tok: str) -> tuple[str, float, str] | None:
 
 def _filter_main_tier_prices(tokens: set[str] | list[str]) -> list[str]:
     """Keep explicit unit-bearing tier prices first and filter bare dynamic micro-fragments."""
-    unit_prices: set[str] = set()
+    max_tier_prices = 64
+    unit_entries: dict[str, tuple[float, str, str]] = {}
     unit_keys: set[tuple[str, float]] = set()
     bare_candidates: list[tuple[str, float, str]] = []
 
@@ -102,15 +103,16 @@ def _filter_main_tier_prices(tokens: set[str] | list[str]) -> list[str]:
             continue
         sym, val, unit = parsed
         if unit:
-            unit_prices.add(tok)
+            unit_entries[tok] = (val, unit, sym)
             unit_keys.add((sym, val))
         else:
             bare_candidates.append((sym, val, tok))
 
     # When a site already exposes >= 2 explicit unit-bearing tiers (/mo, /yr, /seat),
     # ignore bare unitless numbers so non-tier calculator/example snippets never cause diff noise.
-    if len(unit_prices) >= 2:
-        return sorted(sorted(unit_prices)[:16])
+    if len(unit_entries) >= 2:
+        ranked_unit = sorted(unit_entries.keys(), key=lambda t: (*unit_entries[t], t))
+        return sorted(ranked_unit[:max_tier_prices])
 
     clean_bare: set[str] = set()
     for sym, val, tok in bare_candidates:
@@ -121,8 +123,8 @@ def _filter_main_tier_prices(tokens: set[str] | list[str]) -> list[str]:
             continue
         clean_bare.add(tok)
 
-    prioritized = sorted(unit_prices) + sorted(clean_bare)
-    return sorted(prioritized[:16])
+    prioritized = sorted(unit_entries.keys()) + sorted(clean_bare)
+    return sorted(prioritized[:max_tier_prices])
 
 
 def extract_price_points(html_text: str) -> list[str]:
@@ -184,14 +186,18 @@ def compute_site_diff(prev: dict[str, Any] | None, curr: dict[str, Any], date_st
     curr_tech = set(curr.get("tech_stack") or [])
     prev_pay = set(prev.get("payment_gateways") or [])
     curr_pay = set(curr.get("payment_gateways") or [])
-    prev_px = set(_filter_main_tier_prices(prev.get("price_points") or []))
-    curr_px = set(_filter_main_tier_prices(curr.get("price_points") or []))
+    prev_raw_px = prev.get("price_points") or []
+    curr_raw_px = curr.get("price_points") or []
+    prev_px_corrupted = bool(prev_raw_px) and not any(_parse_price_token(t) for t in prev_raw_px)
+    curr_px_corrupted = bool(curr_raw_px) and not any(_parse_price_token(t) for t in curr_raw_px)
+    prev_px = set(_filter_main_tier_prices(prev_raw_px))
+    curr_px = set(_filter_main_tier_prices(curr_raw_px))
 
     tech_added = sorted(curr_tech - prev_tech)
     tech_removed = sorted(prev_tech - curr_tech)
     pay_added = sorted(curr_pay - prev_pay)
     pay_removed = sorted(prev_pay - curr_pay)
-    if curr.get("pricing_checked") is False:
+    if curr.get("pricing_checked") is False or prev_px_corrupted or curr_px_corrupted:
         px_added = []
         px_removed = []
     else:

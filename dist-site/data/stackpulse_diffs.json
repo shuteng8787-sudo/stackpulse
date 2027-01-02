@@ -1,6 +1,30 @@
 [
   {
-    "date": "2027-01-02",
+    "date": "2027-01-03",
+    "domain": "fly.io",
+    "category": "dev_infra",
+    "tech_added": [],
+    "tech_removed": [],
+    "payment_added": [],
+    "payment_removed": [],
+    "prices_added": [
+      "$3.60/mo",
+      "$3.69/mo",
+      "$33/mo",
+      "$4/mo",
+      "$42/yr",
+      "$420/yr",
+      "$4200/yr",
+      "$5/mo",
+      "$50/mo",
+      "$500/mo",
+      "$6.70/mo",
+      "$66/mo"
+    ],
+    "prices_removed": []
+  },
+  {
+    "date": "2027-01-03",
     "domain": "render.com",
     "category": "dev_infra",
     "tech_added": [],
@@ -8,10 +32,31 @@
     "payment_added": [],
     "payment_removed": [],
     "prices_added": [
-      "$1/mo"
+      "$30/mo",
+      "$300/mo",
+      "$3000/mo",
+      "$350/mo",
+      "$40/mo",
+      "$400/mo",
+      "$450/mo",
+      "$4500/mo",
+      "$4600/mo",
+      "$499/mo",
+      "$55/mo",
+      "$6/mo",
+      "$60/mo",
+      "$600/mo",
+      "$6000/mo",
+      "$6200/mo",
+      "$7/mo",
+      "$75/mo",
+      "$750/mo",
+      "$800/mo",
+      "$85/mo",
+      "$9000/mo"
     ],
     "prices_removed": [
-      "$30/mo"
+      "$1/mo"
     ]
   },
   {
@@ -46,21 +91,6 @@
       "$23/mo"
     ],
     "prices_removed": []
-  },
-  {
-    "date": "2026-12-31",
-    "domain": "render.com",
-    "category": "dev_infra",
-    "tech_added": [],
-    "tech_removed": [],
-    "payment_added": [],
-    "payment_removed": [],
-    "prices_added": [
-      "$30/mo"
-    ],
-    "prices_removed": [
-      "$1/mo"
-    ]
   },
   {
     "date": "2026-12-31",

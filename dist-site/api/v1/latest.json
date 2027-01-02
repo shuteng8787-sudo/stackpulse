@@ -1,22 +1,21 @@
 {
   "schema_version": "1.0",
   "project": "StackPulse",
-  "generated_at": "2027-01-01T22:00:16Z",
+  "generated_at": "2027-01-02T17:14:06Z",
   "license": "MIT",
   "disclaimer": "Objective technical telemetry from public HTTP headers and HTML documents while respecting robots.txt. Not commercial intelligence, investment, or legal advice.",
   "summary": {
-    "date_cst": "2027-01-02",
-    "generated_at": "2027-01-01T17:11:42Z",
+    "date_cst": "2027-01-03",
+    "generated_at": "2027-01-02T17:14:03Z",
     "scanned": 60,
-    "probed_ok": 57,
+    "probed_ok": 53,
     "robots_blocked": 0,
     "unreachable_reasons": {
-      "timeout": 2,
-      "conn_error": 1
+      "timeout": 7
     },
-    "with_payment_signal": 10,
-    "with_pricing_points": 50,
-    "diffs_today": 1,
+    "with_payment_signal": 11,
+    "with_pricing_points": 47,
+    "diffs_today": 2,
     "diffs_total": 48
   },
   "endpoints": {

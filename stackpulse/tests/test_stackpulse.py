@@ -197,6 +197,41 @@ class TestStackPulse(unittest.TestCase):
             self.assertEqual(summary["diffs_today"], 0)
             self.assertEqual(saved_snaps["cursor.com"]["price_points"], ["$8/mo", "$30/mo", "$100/mo"])
 
+    def test_large_unit_tier_list_does_not_truncate_at_16_or_oscillate(self) -> None:
+        tiers = [
+            "$1/mo", "$10/mo", "$19/mo", "$20/mo", "$25/mo", "$30/mo", "$100/mo", "$135/mo",
+            "$160/mo", "$175/mo", "$200/mo", "$225/mo", "$1000/mo", "$1500/mo", "$1700/mo",
+            "$2500/mo", "$11000/mo",
+        ]
+        filtered_full = detector._filter_main_tier_prices(tiers)
+        self.assertEqual(len(filtered_full), 17)
+        self.assertIn("$30/mo", filtered_full)
+        self.assertIn("$1/mo", filtered_full)
+
+        # Removing $1/mo must NOT cause $30/mo to appear/disappear as a spurious diff
+        prev = {"tech_stack": [], "payment_gateways": [], "price_points": tiers[1:]}
+        curr = {"domain": "render.com", "category": "dev_infra", "tech_stack": [], "payment_gateways": [], "price_points": tiers}
+        diff = detector.compute_site_diff(prev, curr, "2027-01-03")
+        self.assertIsNotNone(diff)
+        self.assertEqual(diff["prices_added"], ["$1/mo"])
+        self.assertEqual(diff["prices_removed"], [])
+
+    def test_corrupted_digitless_price_baseline_does_not_emit_false_additions(self) -> None:
+        prev = {
+            "tech_stack": ["Cloudflare"],
+            "payment_gateways": [],
+            "price_points": ["/mo", "/mo", "/mo", "/mo"],
+        }
+        curr = {
+            "domain": "cursor.com",
+            "category": "ai_dev",
+            "pricing_checked": True,
+            "tech_stack": ["Cloudflare"],
+            "payment_gateways": [],
+            "price_points": ["$8/mo", "$30/mo", "$100/mo", "$200/mo"],
+        }
+        self.assertIsNone(detector.compute_site_diff(prev, curr, "2027-01-03"))
+
 
 if __name__ == "__main__":
     unittest.main()
